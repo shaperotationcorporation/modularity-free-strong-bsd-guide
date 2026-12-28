@@ -16,7 +16,7 @@ This repository is an **expository guide and algebraic/numerical companion**, no
 ## The Four Core Mechanisms Unpacked in the Paper
 
 1. **Vertex-Time Čech Complexes, Nuclear Determinants & Deninger $\log p$ Loops (§2)**
-   How the section potential $\Phi_{A,S}(z)$ is built from exponential time-delay transport $e^{-z(t_b - t_a)}$ and alternating nuclear log-determinants, why opening a prime $p$ wraps time into a periodic loop of length $\log p$ whose trace reproduces the exact local Euler factor $\det(1 - p^{-z} F_p) = 1 - a_p p^{-z} + p^{1-2z}$ without modularity, and why $\Phi_{A,S}$ extends meromorphically across $\operatorname{Re}(z) = 1$.
+   How the section potential $\Phi_{A,S}(z)$ is built from exponential time-delay transport $e^{-z(t_b - t_a)}$ and alternating nuclear log-determinants, why opening a prime $p$ wraps time into a periodic loop of length $\log p$ whose trace reproduces the exact local Euler factor $\det(1 - p^{-z} F_p) = 1 - a_p p^{-z} + p^{1-2z}$ without modularity, and why $\Phi_{A,S}$ extends meromorphically across $\mathrm{Re}(z) = 1$.
 
 2. **Moving-Disk Harmonic Uniqueness with a Sentinel Prime (§3)**
    Why harmonic decay on a *fixed* finite set $S$ is insufficient to kill a non-constant discrepancy $h(z) = \Phi_{A,S}(z) - 2\log|L^S(A, 1+z)|$, and how moving a disk $|z - T| < T/4$ as $T \to \infty$ while omitting all primes $p \le e^{100T}$ plus one sentinel prime $p_\dagger \in [e^{150T}, e^{160T}]$ forces $h \equiv 0$ identically.
@@ -25,7 +25,7 @@ This repository is an **expository guide and algebraic/numerical companion**, no
    How adjoining the Mordell–Weil lattice via Bloch's extension plays a dual role: geometrically placing the Néron–Tate height pairing matrix $-2m(\langle P_j, Q_i \rangle_{\mathrm{NT}})$ in the lower-right block of the period–height matrix $P_G$, while analytically canceling the rank-$r$ pole $-r\log|z|$ via $\zeta^{S_0}(1+z)^r$.
 
 4. **Two-Sided Hodge–Lie Descent & Vanishing of the Measure Discrepancy $\delta(A) = 0$ (§5)**
-   Why the Artin–Whaples product formula gives $K$-basis invariance of the global measure but does not alone force $\delta(A) = 0$, and how simultaneous $p^n$-division-point approximation at $\infty$ and $p$ (Colmez lifts over $B_{\mathrm{dR}}^+/t_p^2$ interpolated onto a single arithmetic column) kills the cokernel defect $\delta(A) = \operatorname{len}(\operatorname{coker} f) = 0$.
+   Why the Artin–Whaples product formula gives $K$-basis invariance of the global measure but does not alone force $\delta(A) = 0$, and how simultaneous $p^n$-division-point approximation at $\infty$ and $p$ (Colmez lifts over $B_{\mathrm{dR}}^+/t_p^2$ interpolated onto a single arithmetic column) kills the cokernel defect $\delta(A) = \mathrm{len}(\mathrm{coker}\, f) = 0$.
 
 5. **Companion Numerical Verification & Reproducible Benchmarks (§6)**
    Concrete checks on the minimal rank-2 elliptic curve `389.a1` (prime-opening invariance, $7{,}220\times$ tail decay, Stange's $36/36$ integer 2D Weierstrass $\sigma$-net), a $\mathbb{Q}(\sqrt{2})$ abelian-surface chart, and reproducible one-box Toeplitz squared-Frobenius benchmarks on $\Delta \bmod 23/691$, CM `32.a1` vs. non-CM `11.a1`, and rank-4 `234446.a1`.
