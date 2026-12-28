@@ -1,0 +1,11 @@
+name = "ShapeRotationBSD"
+version = "1.0.0"
+defaultTargets = ["ShapeRotationBSD"]
+
+[[lean_lib]]
+name = "ShapeRotationBSD"
+roots = [
+  "ShapeRotationBSD",
+  "BlochHeight",
+  "BSDPrimeOpeningSpine"
+]
