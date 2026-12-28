@@ -16,7 +16,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\sffamily\footnotesize\color{sea}SHAPE ROTATION CORPORATION}
-\rhead{\sffamily\footnotesize\color{ink}How Modularity-Free Strong BSD Works (Second Edition)}
+\rhead{\sffamily\footnotesize\color{ink}How Modularity-Free Strong BSD Works}
 \cfoot{\sffamily\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -80,7 +80,7 @@
   {\sffamily\LARGE\bfseries\color{ink} How Modularity-Free Strong BSD Works:\\[2pt]
   \Large Section Potentials, Moving-Disk Uniqueness, Bloch Extensions,\\
   Two-Sided Hodge--Lie Descent, and Analytic Positivity}\\[8pt]
-  {\normalsize\sffamily\color{ink} Shape Rotation Corporation \quad$\cdot$\quad Second Edition}\\[3pt]
+  {\normalsize\sffamily\color{ink} Shape Rotation Corporation}\\[3pt]
   {\small\color{slate} 27 December 2026 \quad$\cdot$\quad Expository Guide to OpenAI's Strong BSD Preprints, Companion Verifications, \& Pure Lean~4.35 Spine}
 \end{center}
 
@@ -88,7 +88,7 @@
 \begin{keybox}[Abstract]
 \small
 OpenAI's December~2026 machine-generated proof of the Strong Birch and Swinnerton-Dyer (BSD) conjecture for every abelian variety $A$ over every number field $K$ bypasses the historical Langlands/modularity wall, yet is distributed across thousands of pages of synthetic arithmetic cohomology and analytic number theory—primarily \emph{Synthetic Arithmetic Cohomology IV}~\cite{oai-sac4} and the concluding manuscript \emph{The Birch and Swinnerton-Dyer Conjecture for Abelian Varieties over Number Fields}~\cite{oai-bsd}.
-This second-edition guide translates the \emph{actual mathematical engine} of the full argument into standard arithmetic geometry across \textbf{five explicit stages}:
+This guide translates the \emph{actual mathematical engine} of the full argument into standard arithmetic geometry across \textbf{five explicit stages}:
 (1)~\textbf{constructing the section potential $\Phi_{A,S}(z)$ without modularity} from a vertex-time cochain complex with exponential transport $e^{-z(t_b-t_a)}$ and alternating nuclear log-determinants, where Deninger's periodic loop of length $\log p$ reproduces the shifted local Euler factor $D_{A,p}(z) = \det(I - p^{-z}\widetilde{F}_p) = \det(I - p^{-(1+z)}F_p)$;
 (2)~\textbf{identification via moving-disk harmonic uniqueness}, contradicting OpenAI's $e^{-CT}$ moving-disk lower bound against a super-exponential $e^{-aT}$ upper bound obtained by omitting all $p \le e^{100T}$ plus one sentinel prime $p_\dagger \in [e^{150T}, e^{160T}]$;
 (3)~\textbf{central rank and regulator extraction via Bloch's semiabelian extension} $1 \to \Gm^r \to G \to A \to 1$, yielding the local decomposition $P_A(z) = r\log|z| + H(z)$ ($\Delta P_A = 2\pi r\,\delta_0$) and showing how the strict integral Selmer lattice cancels the factor $(2m)^r / \#\pi_0 A(\R)$ in $|\det P_G|$;

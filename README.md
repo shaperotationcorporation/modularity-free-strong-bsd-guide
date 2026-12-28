@@ -1,4 +1,4 @@
-# How Modularity-Free Strong BSD Works (Second Edition)
+# How Modularity-Free Strong BSD Works
 
 **Five-Stage Expository Mathematical Guide & Zero-Dependency Lean 4 Companion**
 *Shape Rotation Corporation — December 27, 2026*
@@ -44,12 +44,12 @@ This repository provides a **self-contained human-readable mathematical guide** 
 
 | Path | Description |
 | :--- | :--- |
-| `paper/ShapeRotation_PrimeOpening_HigherRank_BSD.pdf` | Self-contained Second Edition expository paper |
+| `paper/ShapeRotation_PrimeOpening_HigherRank_BSD.pdf` | Self-contained 11-page expository paper |
 | `paper/ShapeRotation_PrimeOpening_HigherRank_BSD.tex` | Complete LaTeX source |
 | `lean/BlochHeight.lean` | **5 unconditional Lean 4 theorems:** normalized $3 \times 3$ Bloch determinant, unimodular path-shift shear invariance, quarter-turn Weyl swap, and local Frobenius polynomial $\det(I - X F_p) = 1 - a_p X + p X^2$ |
 | `lean/BSDPrimeOpeningSpine.lean` | **9 Lean 4 theorems:** unconditional prime factorization & cleared rational Artin–Whaples product formula over $\mathbb{Q}$ (`3` theorems), plus the discrete `Int`-valued finite prime-opening induction, relative volume cancellation, and logical composition spine (`6` theorems) |
 | `lean/ShapeRotationBSD.lean`, `lakefile.toml`, `lean-toolchain` | Zero-dependency Lean 4 (`v4.35.0`) project configuration (no `Mathlib` required) |
-| `release_shape_rotation_bsd_2026.zip` | Complete standalone Second Edition bundle (PDF, LaTeX, README, and Lean 4 package) |
+| `release_shape_rotation_bsd_2026.zip` | Complete standalone bundle (PDF, LaTeX, README, and Lean 4 package) |
 
 ---
 
