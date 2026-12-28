@@ -349,16 +349,21 @@ discarding the sign/phase. As OpenAI warns explicitly in~\cite[\S1, \texttt{exam
 OpenAI's separate concluding manuscript~\cite{oai-bsd} supplies the independent fifth stage that bridges the gap from absolute log-modulus to a genuine holomorphic function with exact \emph{positive} leading coefficient, in three steps:
 
 \begin{enumerate}[nosep]
-  \item \textbf{Smooth Frobenius-trace cancellation ($O(X^{1/2+\varepsilon})$ / normalized $O(X^\varepsilon)$):}
-  At a good place $v$ of $K$, the Euler logarithm $-\log L_v(A/K, s)$ begins with the first-power term $a_v q_v^{-s}$ ($a_v = \tr(F_v \mid H^1)$), while all higher powers ($k \ge 2$) already converge absolutely for $\operatorname{Re}(s) > 1$. Using the spectral theory of~\cite{oai-sac1,oai-artin}, OpenAI proves that for every smooth compactly supported test function $\psi$ on $\R$ and every $\varepsilon > 0$~\cite[\S1]{oai-bsd}:
+  \item \textbf{Smooth Frobenius-trace cancellation ($O(X^\varepsilon)$ weighted / $O(X^{1/2+\varepsilon})$ normalized):}
+  At a good place $v$ of $K$, since $L_v(A/K, s) = \det(I - q_v^{-s} F_v)^{-1}$, the Euler logarithm expands as
+  \[
+    \log L_v(A/K, s) \;=\; \sum_{k \ge 1} \frac{\tr(F_v^k)}{k}\, q_v^{-ks} \;=\; a_v q_v^{-s} + \cdots
+    \qquad \Bigl(-\frac{L_v'}{L_v}(s) = \sum_{k \ge 1} \tr(F_v^k)\,(\log q_v)\,q_v^{-ks}\Bigr),
+  \]
+  where $a_v = \tr(F_v \mid H^1)$ and all higher powers ($k \ge 2$) already converge absolutely for $\operatorname{Re}(s) > 1$. Using the spectral theory of~\cite{oai-sac1,oai-artin}, OpenAI proves that for every smooth compactly supported test function $\psi$ on $\R$ and every $\varepsilon > 0$~\cite[\S1]{oai-bsd}:
   \[
     \sum_{v \text{ good}} \frac{\log q_v}{q_v}\, a_v\, \psi\!\bigl(\log(q_v / X)\bigr)
     \;\ll_{A, K, \psi, \varepsilon}\; X^\varepsilon
-    \qquad (X \ge 2)
+    \qquad (X \ge 2),
   \]
-  (equivalently, smooth sums of normalized traces $a_v / \sqrt{q_v}$ over $q_v \asymp X$ satisfy $O(X^{1/2+\varepsilon})$, beating the naive Weil bound $O(\sqrt{X})$ by a full square-root saving).
+  improving by a full square-root factor over the Weil bound $O(\sqrt{X})$ for this weighted sum (equivalently, smooth sums of normalized traces $a_v / \sqrt{q_v}$ over $q_v \asymp X$ satisfy $O(X^{1/2+\varepsilon})$, providing square-root cancellation up to subpolynomial factors relative to the trivial Weil summation bound $O(X/\log X)$).
   \item \textbf{Holomorphic Euler logarithm on $\operatorname{Re}(s) > 1$ and strict positivity on $(1,\infty)$:}
-  Writing $s = 1 + z$, on the dyadic scale $q_v \asymp X$ the first-power weight in $-L'/L(1+z)$ factors as $q_v^{-z} = X^{-z} e^{-z\log(q_v/X)}$. Absorbing $e^{-z\log(q_v/X)}$ into $\psi$ gives a dyadic bound $O_{z,\varepsilon}(X^{-\operatorname{Re}(z) + \varepsilon})$, which sums absolutely whenever $\operatorname{Re}(z) > 0$. Thus the \emph{Euler logarithm} extends holomorphically to the entire half-plane $\operatorname{Re}(s) > 1$ (and likewise for Artin twists). By Schwarz reflection, this Euler logarithm is real on the real ray $(1, \infty)$, so its exponential $L(A/K, s)$ has no zeros or poles on $(1, \infty)$ and satisfies $L(A/K, s) > 0$ for all real $s > 1$.
+  Writing $s = 1 + z$, on the dyadic scale $q_v \asymp X$ the first-power weight in $-L'/L(1+z)$ factors as $q_v^{-z} = X^{-z} e^{-z\log(q_v/X)}$. Absorbing $e^{-z\log(q_v/X)}$ into the smooth test gives $\psi_z(u) = e^{-zu}\psi(u)$; as $z$ ranges over any compact subset $K_0 \subset \{\operatorname{Re}(z) > 0\}$, the test functions $\psi_z$ remain supported on a fixed compact interval with uniformly bounded $C^\ell$ seminorms, so OpenAI's varying-test estimates~\cite[Proposition~\texttt{prop:log}]{oai-bsd} yield a dyadic bound $O_{K_0,\varepsilon}(X^{-\operatorname{Re}(z) + \varepsilon})$ that sums \emph{locally uniformly} on $\{\operatorname{Re}(z) > 0\}$. Thus $\log L(A/K, s)$ extends holomorphically to the entire half-plane $\operatorname{Re}(s) > 1$ (and likewise for Artin twists). By Schwarz reflection, this Euler logarithm is real on the real ray $(1, \infty)$, so its exponential $L(A/K, s)$ has no zeros or poles on $(1, \infty)$ and satisfies $L(A/K, s) > 0$ for all real $s > 1$.
   \item \textbf{Gluing across $z = 0$ via the open mapping theorem~\cite[\S3]{oai-bsd}:}
   On the small central disk where Stage~3--4 gives $P_B(z) = r\log|z| + H(z)$ with $H$ harmonic and $H(0) = \log\mathcal{B}(A/K)$, let $h(z)$ be the holomorphic function with $\operatorname{Re} h = H$ and $h(0) = H(0) \in \R$ (so $\operatorname{Im} h(0) = 0$). Shrink the disk to lie inside $O$, where $O \cap \{\operatorname{Re}(z) > 0\}$ is connected and contains the positive ray $(0, \varepsilon)$. On this right half-disk, both $L(A/K, 1+z)$ and $z^r e^{h(z)}$ are holomorphic and have identical log-modulus $P_B(z)$, so their holomorphic quotient
   \[
