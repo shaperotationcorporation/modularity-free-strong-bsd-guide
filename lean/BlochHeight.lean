@@ -1,11 +1,13 @@
 /-
   BlochHeight.lean
   Shape Rotation Corporation — Zero-dependency pure Lean 4 (v4.35.0) formalization of:
-    1. Exact 3x3 Bloch period-height matrix determinant det(P_G) = w*(hPP*hQQ - hPQ^2).
-    2. Exact unimodular path-shift shear invariance det(P_G * S(k1, k2)) = det(P_G).
+    1. Exact 3x3 normalized Bloch period-height matrix determinant det(P_G^norm) = w*(hPP*hQQ - hPQ^2)
+       (after Selmer-lattice cancellation of #pi_0(E(R)) / (2m)^2).
+    2. Exact unimodular path-shift shear invariance det(P_G^norm * S(k1, k2)) = det(P_G^norm).
     3. Exact 2x2 quarter-turn Weyl conjugation e3 * diag(z, w) * e3^(-1) = diag(w, z).
-    4. Exact 2x2 local Frobenius companion trace/determinant and local Euler factor
-       det(I - X * F_p) = 1 - a_p * X + p * X^2 (Proposition 2.1(1)).
+    4. Exact 2x2 ordinary Frobenius companion trace/determinant and local polynomial identity
+       det(I - X * F_p) = 1 - a_p * X + p * X^2 (Proposition 2.1(1); evaluated at X = p^{-(1+z)}
+       this gives D_{E,p}(z) = 1 - a_p*p^{-1-z} + p^{-1-2z} = det(I - p^{-z} * (p^{-1} F_p))).
 -/
 
 namespace ShapeRotationBSD.BlochHeight

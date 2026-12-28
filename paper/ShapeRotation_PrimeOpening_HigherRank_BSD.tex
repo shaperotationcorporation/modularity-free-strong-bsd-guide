@@ -2,7 +2,7 @@
 \usepackage[letterpaper,margin=0.85in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,tabularx,float,xcolor,fancyhdr,lmodern,microtype,enumitem}
 \usepackage[most]{tcolorbox}
-\usepackage[pdftitle={How Modularity-Free Strong BSD Works: Section Potentials, Moving-Disk Uniqueness, Bloch Extensions, and Two-Sided Hodge-Lie Descent},
+\usepackage[pdftitle={How Modularity-Free Strong BSD Works: Five-Stage Guide to OpenAI's Proof},
             pdfauthor={Shape Rotation Corporation},
             colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
 
@@ -16,7 +16,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\sffamily\footnotesize\color{sea}SHAPE ROTATION CORPORATION}
-\rhead{\sffamily\footnotesize\color{ink}How Modularity-Free Strong BSD Works}
+\rhead{\sffamily\footnotesize\color{ink}How Modularity-Free Strong BSD Works (Second Edition)}
 \cfoot{\sffamily\footnotesize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -79,255 +79,295 @@
 \begin{center}
   {\sffamily\LARGE\bfseries\color{ink} How Modularity-Free Strong BSD Works:\\[2pt]
   \Large Section Potentials, Moving-Disk Uniqueness, Bloch Extensions,\\
-  and Two-Sided Hodge--Lie Descent}\\[8pt]
-  {\normalsize\sffamily\color{ink} Shape Rotation Corporation}\\[3pt]
-  {\small\color{slate} 27 December 2026 \quad$\cdot$\quad Expository Guide to OpenAI's Strong BSD Proof, Companion Verifications, \& Pure Lean~4.35 Spine}
+  Two-Sided Hodge--Lie Descent, and Analytic Positivity}\\[8pt]
+  {\normalsize\sffamily\color{ink} Shape Rotation Corporation \quad$\cdot$\quad Second Edition}\\[3pt]
+  {\small\color{slate} 27 December 2026 \quad$\cdot$\quad Expository Guide to OpenAI's Strong BSD Preprints, Companion Verifications, \& Pure Lean~4.35 Spine}
 \end{center}
 
 \vspace{2pt}
 \begin{keybox}[Abstract]
 \small
-OpenAI's December~2026 machine-generated proof of the Strong Birch and Swinnerton-Dyer (BSD) conjecture for every abelian variety $A$ over every number field $K$ bypasses the historical Langlands/modularity wall, yet spans over $150{,}000$ lines of synthetic arithmetic cohomology—leaving a wide gap between kernel verification and human mathematical comprehension.
-This paper unpacks the \emph{actual mathematical engine} of that proof step by step in standard arithmetic geometry so working number theorists can grasp how each non-obvious piece works:
-(1)~\textbf{constructing the section potential $\Phi_{A,S}(z)$ without modularity} from a vertex-time cochain complex with exponential transport weights $e^{-z(t_b-t_a)}$ and alternating nuclear logarithmic determinants, where Deninger's periodic time loop of length $\log p$ yields the exact local Frobenius differential $1 - p^{-z}F_p$;
-(2)~\textbf{moving-disk harmonic uniqueness}, showing why fixed-set decay fails and how omitting all primes $p \le e^{100T}$ plus one sentinel prime $p_\dagger \in [e^{150T}, e^{160T}]$ on each moving disk $|z-T|<T/4$ forces $\tfrac{1}{2}\Phi_{A,S_0} = \log|L_A^{S_0}(1+z)|$ without automorphy or a functional equation;
-(3)~\textbf{how both the rank $r = \rk A(\Q)$ and the N\'eron--Tate regulator $R_A$ enter simultaneously} via Bloch's semiabelian extension $1 \to \Gm^r \to G \to A \to 1$, where $\Gm^r$ cancels the $-r\log|z|$ zeta pole analytically while placing $-2m(\langle P_j, Q_i\rangle)$ into the marked period matrix geometrically; and
-(4)~\textbf{two-sided Hodge--Lie descent}, explaining why a one-sided map leaves a nonnegative cokernel defect $\delta(A) = \len(\coker f)$ and how simultaneous $p^n$-division-point approximation at $\infty$ and $p$ (Colmez lifts over $B_{\mathrm{dR}}^+/t_p^2$) constructs a global arithmetic isomorphism $J_P(G) \xrightarrow{\;\sim\;} W \otimes_K \Lie(G)$ killing $\delta(A) = 0$.
-We pair this exposition with direct numerical checks on rank-$2$ \texttt{389.a1}, a $\Q(\sqrt{2})$ surface chart, and rank-$4$ \texttt{234446.a1} (testing Part~VII's one-box Toeplitz isogeny recovery), together with a $14$-theorem zero-dependency Lean~4.35 verification package (\texttt{0 sorry}) covering the finite algebraic identities, rational Artin--Whaples product formula, and discrete logical spine.
+OpenAI's December~2026 machine-generated proof of the Strong Birch and Swinnerton-Dyer (BSD) conjecture for every abelian variety $A$ over every number field $K$ bypasses the historical Langlands/modularity wall, yet is distributed across thousands of pages of synthetic arithmetic cohomology and analytic number theory—primarily \emph{Synthetic Arithmetic Cohomology IV}~\cite{oai-sac4} and the concluding manuscript \emph{The Birch and Swinnerton-Dyer Conjecture for Abelian Varieties over Number Fields}~\cite{oai-bsd}.
+This second-edition guide translates the \emph{actual mathematical engine} of the full argument into standard arithmetic geometry across \textbf{five explicit stages}:
+(1)~\textbf{constructing the section potential $\Phi_{A,S}(z)$ without modularity} from a vertex-time cochain complex with exponential transport $e^{-z(t_b-t_a)}$ and alternating nuclear log-determinants, where Deninger's periodic loop of length $\log p$ reproduces the shifted local Euler factor $D_{A,p}(z) = \det(I - p^{-z}\widetilde{F}_p) = \det(I - p^{-(1+z)}F_p)$;
+(2)~\textbf{identification via moving-disk harmonic uniqueness}, contradicting OpenAI's $e^{-CT}$ moving-disk lower bound against a super-exponential $e^{-aT}$ upper bound obtained by omitting all $p \le e^{100T}$ plus one sentinel prime $p_\dagger \in [e^{150T}, e^{160T}]$;
+(3)~\textbf{central rank and regulator extraction via Bloch's semiabelian extension} $1 \to \Gm^r \to G \to A \to 1$, yielding the local decomposition $P_A(z) = r\log|z| + H(z)$ ($\Delta P_A = 2\pi r\,\delta_0$) and showing how the strict integral Selmer lattice cancels the factor $(2m)^r / \#\pi_0 A(\R)$ in $|\det P_G|$;
+(4)~\textbf{absolute normalization via two-sided Hodge--Lie descent}, using simultaneous $p^n$-division lifts at $\infty$ and $p$ to kill the cokernel defect $\delta(A) = \len(\coker f) = 0$ and fix $H(0) = \log\mathcal{B}(A/K)$; and
+(5)~\textbf{analytic reconstruction and positivity} from~\cite{oai-bsd}, where smooth Frobenius-trace cancellation $O(X^{1/2+\varepsilon})$ continues the Euler logarithm holomorphically to $\operatorname{Re}(s) > 1$ (real on $(1,\infty)$), allowing the open mapping theorem to upgrade $|L^{(r)}(A/K,1)/r!| = \mathcal{B}(A/K)$ to the signed holomorphic equality $L^{(r)}(A/K,1)/r! = +\mathcal{B}(A/K)$.
+We pair this exposition with companion numerical checks on \texttt{389.a1}, $\Q(\sqrt{2})$, and \texttt{234446.a1}, plus a strictly scoped $14$-theorem zero-dependency Lean~4.35 package (\texttt{0 sorry}).
 \end{keybox}
 
 % =============================================================================
-\section{Introduction: The Four Non-Obvious Questions}
+\section{Introduction: The Five-Stage Architecture Across OpenAI's Preprints}
 \label{sec:intro}
 % =============================================================================
 
-For an abelian variety $A$ of dimension $g$ over a number field $K$, the Hasse--Weil $L$-function
+For an abelian variety $A$ of dimension $g$ over a number field $K$, Tate's formulation of the Hasse--Weil $L$-function (including all finite places and omitting archimedean gamma factors) is
 \[
   L(A/K, s) \;=\; \prod_{v \nmid \infty} L_v(A/K, s), \qquad
-  L_v(A/K, s) \;=\; \det\!\bigl(I - Nv^{-s}\,\mathrm{Frob}_v \;\big|\; H^1_{\text{\'et}}(A_{\bar K}, \Q_\ell)^{I_v}\bigr)^{-1}
+  L_v(A/K, s) \;=\; \det\!\bigl(I - q_v^{-s} F_v \;\big|\; H^1_{\text{\'et}}(A_{\bar K}, \Q_\ell)^{I_v}\bigr)^{-1}
+  \qquad (\operatorname{Re}(s) > \tfrac{3}{2}),
 \]
-converges absolutely only for $\operatorname{Re}(s) > \frac{3}{2}$. Strong BSD asserts that $L(A/K, s)$ extends analytically to $s = 1$ with order of vanishing $r = \rk A(K)$ and exact leading coefficient
+where $q_v$ is the residue field size, $I_v$ is inertia, and $F_v$ is geometric Frobenius ($\ell \nmid q_v$). Strong BSD asserts that $L(A/K, s)/(s - 1)^r$ ($r = \rk A(K)$) admits a single-valued holomorphic, nonvanishing continuation to the union of $\{\operatorname{Re}(s) > 1\}$ and a disk around $s = 1$, with exact \emph{signed} leading coefficient
 \[
-  \lim_{s \to 1} \frac{L(A/K, s)}{(s - 1)^r} \;=\;
-  \frac{|\Sha(A/K)|\,\Omega_A\,R_A\,\prod_v c_v}{|A(K)_{\mathrm{tors}}|\,|A^\vee(K)_{\mathrm{tors}}|} \;=:\; \mathcal{B}(A/K).
+  \frac{L^{(r)}(A/K, 1)}{r!} \;=\;
+  \frac{\Omega_K(A)\,R_K(A)\,\#\Sha(A/K)}{\#A(K)_{\mathrm{tors}}\,\#A^\vee(K)_{\mathrm{tors}}}
+  \prod_{v \nmid \infty} c_v(A) \;=:\; \mathcal{B}(A/K),
 \]
-By Weil restriction of scalars $B = \Res_{K/\Q} A$, both the $L$-function ($L(B/\Q, s) = L(A/K, s)$, including ramified primes) and the BSD constant ($\mathcal{B}(B/\Q) = \mathcal{B}(A/K)$) transfer identically to $\Q$. Thus it suffices to understand abelian varieties $A/\Q$.
+where $\Omega_K(A) = |D_K|^{-\dim A/2}\prod_{v\mid\infty}\int_{A(K_v)}|\omega|_v \prod_{v\nmid\infty}|\omega/\omega_v|_v$ (invariant under rescaling $\omega$ by the product formula) and finiteness of $\Sha(A/K)$ is established in OpenAI's companion paper~\cite{oai-sha}. By Weil restriction of scalars $B = \Res_{K/\Q} A$, both $L(B/\Q, s) = L(A/K, s)$ (factor-by-factor grouped over rational primes) and $\mathcal{B}(B/\Q) = \mathcal{B}(A/K)$ (with $|D_K|^{-\dim A/2}$ arising from the archimedean covolume $\sqrt{|D_K|}$ of an integral basis of $\mathcal{O}_K$ in each Lie coordinate~\cite[\S3]{oai-bsd}) reduce the comparison to abelian varieties over $\Q$.
 
-For elliptic curves over $\Q$, modularity provides analytic continuation and a functional equation, while Gross--Zagier and Kolyvagin handle $r \le 1$. For general abelian varieties $A/\Q$, even extending $L_A(s)$ to $s = 1$ was historically blocked by Langlands automorphy. OpenAI's December~2026 proof~\cite{openai2026} (specifically Part~IV, \texttt{sac4.tex}) bypasses modularity completely—but because the formal proof exceeds $150{,}000$ lines, even its creators and working arithmetic geometers face a steep comprehension barrier.
+A crucial structural fact is that OpenAI's complete proof is split across two main concluding manuscripts (building on the foundational series~\cite{oai-sac1,oai-sac2,oai-sac3,oai-elliptic}):
+\begin{itemize}[nosep]
+  \item \textbf{Part~IV of the Synthetic Arithmetic Cohomology series} (\emph{Synthetic Arithmetic Cohomology IV: $L$-functions of abelian varieties}~\cite{oai-sac4}, published source \texttt{build/main.tex}) executes \textbf{Stages~1--4}, proving the central order $r$ and the \emph{absolute value} $|L^{(r)}(A/K,1)/r!| = \mathcal{B}(A/K)$ via logarithmic potentials and volume comparisons.
+  \item \textbf{The concluding BSD manuscript} (\emph{The Birch and Swinnerton-Dyer Conjecture for Abelian Varieties over Number Fields}~\cite{oai-bsd}, published source \texttt{build/main.tex}) executes \textbf{Stage~5}, proving smooth Frobenius-trace cancellation to continue the Euler logarithm holomorphically to $\operatorname{Re}(s) > 1$ and recover both the holomorphic continuation across $s = 1$ and the \emph{positive sign} of the leading coefficient.
+\end{itemize}
 
-To genuinely understand \emph{how} the proof works—not merely its top-level logical outline—four concrete questions must be answered:
-\begin{enumerate}[nosep]
-  \item \textbf{How is the potential $\Phi_{A,S}(z)$ built without modularity}, and why does omitting one good prime $p$ shift $\tfrac{1}{2}\Phi_{A,S}(z)$ by the exact local Frobenius factor $\log|D_{A,p}(z)|$? (Section~\ref{sec:potential})
-  \item \textbf{Why isn't fixed-set prime decay enough}, and how does varying $S$ across moving disks $|z - T| < T/4$ force $\tfrac{1}{2}\Phi_{A,S_0}(z) = \log|L_A^{S_0}(1+z)|$ identically? (Section~\ref{sec:moving-disks})
-  \item \textbf{How do the algebraic rank $r$ and the N\'eron--Tate regulator $R_A$ both appear at $z = 0$} without modularity or Heegner points? (Section~\ref{sec:bloch})
-  \item \textbf{Why does a one-sided descent map fail to kill the global measure discrepancy $\delta(A)$}, and how does simultaneous $p^n$-division-point approximation at $\infty$ and $p$ construct the two-sided global isomorphism forcing $\delta(A) = 0$? (Section~\ref{sec:descent})
-\end{enumerate}
-Sections~\ref{sec:potential}--\ref{sec:descent} unpack these four gears directly from \texttt{sac4.tex}; Section~\ref{sec:checks} presents companion numerical verifications on rank-$2$ \texttt{389.a1}, a $\Q(\sqrt{2})$ surface chart, and rank-$4$ \texttt{234446.a1}, together with a strictly scoped pure Lean~4.35 verification ledger.
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{l l X l}
+\toprule
+\textbf{Stage} & \textbf{Core Mechanism} & \textbf{Mathematical Purpose} & \textbf{Primary Source} \\
+\midrule
+1. Construction & Vertex-time complex \& $\log p$ loop & Build section potential $\Phi_{A,S}(z)$ reproducing local Frobenius shifts & SAC~IV~\cite{oai-sac4}, \S1.2--\S1.3 \\
+2. Identification & Moving-disk uniqueness ($p_\dagger$) & Match $\tfrac{1}{2}\Phi_{A,S_0}$ to $\log|L_A^{S_0}(1+z)|$ without modularity & SAC~IV~\cite{oai-sac4}, \S\S7--9 \\
+3. Rank \& Height & Bloch extension $1\to\Gm^r\to G\to A\to 1$ & Extract $P_A(z) = r\log|z| + H(z)$ ($\Delta P_A = 2\pi r\delta_0$) and insert $R_A$ & SAC~IV~\cite{oai-sac4}, \S1.4, \S32 \\
+4. Normalization & Two-sided Hodge--Lie descent & Kill cokernel defect $\delta(A) = 0$ via Colmez $p^n$-division lifts & SAC~IV~\cite{oai-sac4}, \S1.5, Part~V \\
+5. Reconstruction & Smooth trace bound $O(X^{1/2+\varepsilon})$ & Holomorphic continuation on $\operatorname{Re}(s)>1$, real log on $(1,\infty)$, sign $+1$ & BSD~\cite{oai-bsd}, \S\S1--3 \\
+\bottomrule
+\end{tabularx}
+\caption{Five-stage logical architecture of OpenAI's modularity-free Strong BSD proof.}
+\label{tab:five-stages}
+\end{table}
+
+Sections~\ref{sec:potential}--\ref{sec:positivity} explain each of these five stages directly from OpenAI's published TeX sources; Section~\ref{sec:checks} collects companion numerical checks on \texttt{389.a1}, $\Q(\sqrt{2})$, and \texttt{234446.a1}, together with a strictly scoped $14$-theorem Lean~4.35 verification ledger.
 
 % =============================================================================
-\section{Gear 1: Constructing $\Phi_{A,S}(z)$ Without Modularity and Deninger's $\log p$ Loop}
+\section{Stage 1: Constructing $\Phi_{A,S}(z)$ Without Modularity and Deninger's $\log p$ Loop}
 \label{sec:potential}
 % =============================================================================
 
-Fix a finite set $S$ of places of $\Q$ containing $\infty$, all bad primes of $A/\Q$, and an initial cutoff set $S_0$ (including all primes with $\log p \le T_0^2$, $T_0 = 10^{100}$). Write $s = 1 + z$, so the central point is $z = 0$ and the half-plane of absolute convergence of the Euler product is $\operatorname{Re}(z) > \frac{1}{2}$. The omitted-prime Euler product is
-\[
-  L_A^S(1 + z) \;=\; D_{A,S}(z)\,L_A(1 + z), \qquad
-  D_{A,S}(z) \;=\; \prod_{p \in S,\, p < \infty} D_{A,p}(z),
-\]
-where at each good prime $p$ the inverse Euler factor is written on \emph{first homology} $H_1(A)$ (identified with $H^1(1)$ via a polarization, which absorbs the central shift $s = 1 + z$):
-\[
-  D_{A,p}(z) \;=\; L_p(A, 1+z)^{-1} \;=\; \det\!\bigl(1 - p^{-z} F_p \mid H_1\bigr),
-\]
-with geometric Frobenius $F_p$ having eigenvalues of modulus $p^{-1/2}$ on $H_1$ (at bad primes, take inertia invariants).
+Fix a finite set $S$ of places of $\Q$ containing $\infty$, all bad primes of $A/\Q$, and an initial cutoff set $S_0$ (including all primes with $\log p \le T_0^2$, $T_0 = 10^{100}$), with finite part $S_f = S \setminus \{\infty\}$. Write $s = 1 + z$, so the central point is $z = 0$ and the region of absolute convergence of the Euler product is $\operatorname{Re}(z) > \frac{1}{2}$.
 
-\subsection{The Vertex-Time Cochain Complex and Nuclear Logarithmic Determinant}
+\subsection{Frobenius Normalization: Ordinary $F_p$ vs.\ Shifted $\widetilde{F}_p = p^{-1} F_p$}
 
-How does one build an analytic object $\Phi_{A,S}(z)$ defined on a disk around $z = 0$ that knows every Euler factor without knowing $L_A(s)$ is automorphic? OpenAI's construction~\cite[\S1.2]{openai2026} proceeds in three steps:
+Keeping the central shift $s = 1 + z$ explicit requires separating two standard Frobenius normalizations cleanly~\cite[\texttt{v:local}--\texttt{v:positive}]{oai-sac4}:
+\begin{itemize}[nosep]
+  \item \textbf{Ordinary geometric Frobenius $F_p$ on $H^1_{\text{\'et}}(A_{\bar\Q}, \Q_\ell)^{I_p}$:} At a good prime $p$, the eigenvalues of $F_p$ have modulus $p^{1/2}$ (for an elliptic curve $E/\Q$, $\det(I - X F_p) = 1 - a_p X + p X^2$). Substituting $X = p^{-s} = p^{-(1+z)}$ yields the inverse local Euler factor at $s = 1 + z$:
+  \[
+    D_{E,p}(z) \;=\; L_p(E, 1+z)^{-1} \;=\; \det\!\bigl(I - p^{-(1+z)} F_p\bigr)
+    \;=\; 1 - a_p p^{-1-z} + p^{-1-2z}.
+  \]
+  \item \textbf{Normalized homology Frobenius $\widetilde{F}_p := p^{-1} F_p$ on $H_1(A) \cong H^1(A)(1)$:} Rescaling by $p^{-1}$ shifts the eigenvalues to modulus $p^{-1/2}$ (matching Weil's theorem on the rational Tate module of the connected N\'eron special fiber $\mathcal{A}^0_{\F_p}$; torus parts contribute reciprocal roots of modulus $p^{-1}$ and unipotent parts contribute $0$). Writing $P_p(A, u) := \det(I - u\,\widetilde{F}_p \mid H_1)$, the exact same inverse Euler factor takes the unshifted-variable form
+  \begin{gather*}
+    D_{A,p}(z) \;=\; P_p(A, p^{-z}) \;=\; \det\!\bigl(I - p^{-z}\,\widetilde{F}_p \mid H_1\bigr), \\
+    D_{A,S}(z) \;=\; \prod_{p \in S_f} D_{A,p}(z),
+    \qquad L_A^S(1 + z) \;=\; D_{A,S}(z)\,L_A(1 + z).
+  \end{gather*}
+\end{itemize}
+Because every reciprocal root of $P_p(A, u)$ has absolute value $\le p^{-1/2}$, every $D_{A,p}(z)$ is a holomorphic unit on $\operatorname{Re}(z) > -\frac{1}{2}$ (including at bad primes!), and at the center $z = 0$ satisfies the positivity check~\cite[(v:positive)]{oai-sac4}:
+\begin{gather*}
+  D_{A,p}(0) \;=\; p^{-g}\,\#\mathcal{A}^0(\F_p) \;>\; 0, \\
+  \text{and for good } E/\Q:\quad
+  D_{E,p}(0) \;=\; 1 - a_p p^{-1} + p^{-1} \;=\; \frac{p + 1 - a_p}{p} \;=\; \frac{\#E(\F_p)}{p}.
+\end{gather*}
 
+\subsection{The Vertex-Time Cochain Complex, Nuclear Determinants, and Deninger Loops}
+
+OpenAI constructs the analytic object $\Phi_{A,S}(z)$ and its local prime-opening law without automorphy in four steps~\cite[\S1.2--\S1.3]{oai-sac4}:
 \begin{enumerate}[nosep]
-  \item \textbf{Laurent quotients on finite vertex sets (the arithmetic analogue of a curve product):}
-  Consider a countable ordered set of vertices, each carrying a real ``time'' coordinate $t_i$, and let $I$ run over its nonempty finite subsets. A \emph{twist} $D$ plays the role of a divisor on a product of copies of a curve: it prescribes separate pole bounds $a_v$ at $v \in S$ in each variable together with signed multiplicities along translates of pairwise diagonals. Keeping the Laurent coefficients of orders $-a_v, \dots, d-1$ at $v \in S$ and quotienting by the expansions of global synthetic arithmetic sections $\Gamma_{\mathrm{arith}}(\mathfrak Z_I, D)$ produces a cohomology space computing $H^1$ with coefficients in $H_1(A)$.
-  \item \textbf{Where the complex variable $z$ enters (exponential time-delay transport):}
-  A degree-$j$ cochain assigns a class to each $j$-element subset $I$ ($j \ge 1$), restricted to intervals of time differences relative to a chosen center vertex. On a pair $(a, b)$, the differential takes the restriction from $a$ minus the restriction from $b$, weighting transport from $b$ to the center $a$ by the exponential delay factor
-  \[
-    e^{-z(t_b - t_a)}.
-  \]
-  In general, the differential inserts a vertex with alternating signs and acts directly on the quotients because restriction maps global sections to global sections.
-  \item \textbf{The section potential $\Phi_{A,S}(z)$ via nuclear logarithmic determinants:}
-  Passing to a quasi-isomorphic split complex whose successive terms take the form
-  \[
-    R_j \oplus R_{j-1} \;\longrightarrow\; R_{j+1} \oplus R_j,
-  \]
-  let $\Pi_j(z) : R_j \to R_j$ be the square diagonal block from the first copy of $R_j$ to the second. Although $R_j$ can be infinite-dimensional, $\Pi_j(z)$ is a nuclear perturbation of the identity, so its \emph{nuclear logarithmic determinant} $\log|\det_{\R} \Pi_j(z)|$ is well-defined and agrees with the ordinary real log-determinant in finite dimensions. Summing over degrees with alternating signs defines the \emph{section potential}
+  \item \textbf{Laurent quotients on finite vertex sets:} Consider a countable ordered set of vertices, each carrying a real ``time'' coordinate $t_i$, and let $I$ run over its nonempty finite subsets. A \emph{twist} $D$ specifies separate pole bounds at $v \in S$ in each variable together with signed multiplicities along translates of pairwise diagonals. Keeping finite Laurent tails at $v \in S$ and quotienting by expansions of global synthetic arithmetic sections $\Gamma_{\mathrm{arith}}(\mathfrak Z_I, D)$ computes cohomology with coefficients in $H_1(A)$.
+  \item \textbf{Exponential time-delay transport:} On degree-$j$ cochains restricted to time-difference intervals relative to a center vertex, transporting from vertex $b$ to center $a$ multiplies by the exponential delay factor $e^{-z(t_b - t_a)}$.
+  \item \textbf{Alternating nuclear logarithmic determinant:} Passing to a quasi-isomorphic split complex $R_j \oplus R_{j-1} \to R_{j+1} \oplus R_j$, each diagonal block $\Pi_j(z) : R_j \to R_j$ is a nuclear perturbation of the identity, so its real nuclear log-determinant $\log|\det_{\R}\Pi_j(z)|$ is well-defined. Summing with alternating signs gives the \emph{section potential}
   \[
     \Phi_{A,S}(z) \;=\; \sum_{j} (-1)^{j+1} \log\bigl|\det\nolimits_{\R} \Pi_j(z)\bigr| \;\in\; L^1_{\mathrm{loc}}(\C).
   \]
-  Because multiplication by $z \in \C$ on a complexified real line scales real $2$-dimensional area by $|z|^2$ (contributing $2\log|z|$), the properly normalized candidate for $\log|L_A(1+z)|$ is the restored half-potential
+  Because multiplication by $z \in \C$ scales real $2$-dimensional area by $|z|^2$ (contributing $2\log|z|$), the real-normalized candidate for $\log|L_A(1+z)|$ is the \emph{restored half-potential}
   \[
     P_A(z) \;=\; \tfrac{1}{2}\Phi_{A,S}(z) - \log|D_{A,S}(z)|.
   \]
-\end{enumerate}
-
-\subsection{Why Opening One Good Prime Shifts $\tfrac{1}{2}\Phi_{A,S}$ by $\log|D_{A,p}(z)|$}
-
-Why does enlarging $S$ to $S \cup \{p\}$ shift $\tfrac{1}{2}\Phi_{A,S}(z)$ by the exact local Euler factor $\log|D_{A,p}(z)|$? This is where Deninger's dynamical picture of primes as closed orbits enters~\cite[\S1.3]{openai2026}:
-\begin{itemize}[nosep]
-  \item In the local Laurent data above a good prime $p \notin S$, the real time coordinate is \emph{periodic of period $\log p$}.
-  \item Transporting an arithmetic section once around this closed loop of length $\log p$ multiplies by the exponential delay weight $e^{-z\log p} = p^{-z}$ and applies the crystalline Frobenius operator $F_p$, giving the return map $p^{-z} F_p$.
-  \item Measuring the change in local germs when $p$ is opened therefore reduces to the two-term local complex with differential
-  \[
-    1 - p^{-z} F_p,
-  \]
-  whose half nuclear log-determinant is identically $\log|\det(1 - p^{-z} F_p \mid H_1)| = \log|D_{A,p}(z)|$:
+  \item \textbf{Deninger's $\log p$ loop and prime-opening law:} Above a good prime $p \notin S$, the real time coordinate is periodic of period $\log p$. Transporting once around this closed loop multiplies by $e^{-z\log p} = p^{-z}$ and applies crystalline Frobenius $\varphi$ on $D_{\mathrm{cris}}(H_{\Q_p})$ (whose characteristic polynomial equals $P_p(A, u) = \det(I - u\widetilde{F}_p)$ by Bhatt--Morrow--Scholze and Katz--Messing~\cite[\texttt{cm:enlarge}]{oai-sac4}). The local difference complex therefore has differential $1 - p^{-z}\varphi$, giving
   \[
     \tfrac{1}{2}\bigl(\Phi_{A, S \cup \{p\}}(z) - \Phi_{A, S}(z)\bigr) \;=\; \log|D_{A,p}(z)| \qquad \text{in } L^1_{\mathrm{loc}}(\C).
   \]
-\end{itemize}
+\end{enumerate}
 
-For an elliptic curve $E/\Q$ with $a_p = p + 1 - \#E(\F_p)$, the local Frobenius action on $H^1$ is the $2\times 2$ companion matrix $F_p = \bigl(\begin{smallmatrix}0 & -p\\ 1 & a_p\end{smallmatrix}\bigr)$, giving the elementary local identities below (Proposition~\ref{prop:local-frob}(1) is machine-checked in \texttt{BlochHeight.lean}):
+For an elliptic curve $E/\Q$ with ordinary companion matrix $F_p = \bigl(\begin{smallmatrix}0 & -p\\ 1 & a_p\end{smallmatrix}\bigr)$ on $H^1$, the local polynomial algebra and zero-derivative curvature mass are recorded in Proposition~\ref{prop:local-frob} (item~(1) is machine-checked in \texttt{BlochHeight.lean} as the polynomial identity $\det(I - X F_p) = 1 - a_p X + p X^2$):
 
-\begin{proposition}[Local Frobenius Determinant, Exact Derivative $\log p$, \& Curvature Mass $+2$]\label{prop:local-frob}
-Let $p$ be a good prime for $E/\Q$ with Frobenius eigenvalues $\alpha_p, \bar\alpha_p$ ($\alpha_p + \bar\alpha_p = a_p$, $\alpha_p\bar\alpha_p = p$).
+\begin{proposition}[Local Frobenius Polynomial, Shifted Evaluation, \& Curvature Mass $+2$]\label{prop:local-frob}
+Let $p$ be a good prime for $E/\Q$ with ordinary Frobenius eigenvalues $\alpha_p, \bar\alpha_p$ ($\alpha_p + \bar\alpha_p = a_p$, $\alpha_p\bar\alpha_p = p$, $|\alpha_p| = p^{1/2}$), and normalized eigenvalues $\tilde\alpha_p = \alpha_p/p$, $\bar{\tilde\alpha}_p = \bar\alpha_p/p$ ($|\tilde\alpha_p| = p^{-1/2}$).
 \begin{enumerate}[nosep]
-  \item For all $s \in \C$, $\det(I - p^{-s} F_p) = 1 - a_p p^{-s} + p^{1-2s} = (1 - \alpha_p p^{-s})(1 - \bar\alpha_p p^{-s})$.
-  \item At every zero $z_0$ of $f(z) = 1 - \alpha_p p^{-z}$ (i.e., $p^{z_0} = \alpha_p$), the derivative is strictly real and positive: $f'(z_0) = \log p > 0$. Hence the real-normalized potential $u(z) = 2\log|f(z)|$ satisfies $\frac{1}{2\pi}\oint_{|z-z_0|=\varepsilon}\frac{\partial u}{\partial n}\,ds = +2$ (exact real curvature mass $+2$ per zero).
+  \item For all $X \in \C$, $\det(I - X F_p) = 1 - a_p X + p X^2$. Setting $X = p^{-s} = p^{-(1+z)}$ gives
+  \begin{align*}
+    D_{E,p}(z) &\;=\; \det\!\bigl(I - p^{-(1+z)} F_p\bigr) \;=\; \det\!\bigl(I - p^{-z}\widetilde{F}_p\bigr) \\
+               &\;=\; 1 - a_p p^{-1-z} + p^{-1-2z} \;=\; (1 - \tilde\alpha_p p^{-z})(1 - \bar{\tilde\alpha}_p p^{-z}),
+  \end{align*}
+  with central value $D_{E,p}(0) = (p + 1 - a_p)/p = \#E(\F_p)/p > 0$.
+  \item At every zero $z_0$ of $f(z) = 1 - \tilde\alpha_p p^{-z}$ (i.e., $p^{z_0} = \tilde\alpha_p$, $\operatorname{Re}(z_0) = -\frac{1}{2}$), $f'(z_0) = \log p > 0$, so the real-normalized potential $u(z) = 2\log|f(z)|$ carries exact contour curvature mass $\frac{1}{2\pi}\oint_{|z-z_0|=\varepsilon}\frac{\partial u}{\partial n}\,ds = +2$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) Direct $2\times 2$ determinant: $\det\bigl(\begin{smallmatrix}1 & p^{1-s}\\ -p^{-s} & 1 - a_p p^{-s}\end{smallmatrix}\bigr) = 1 - a_p p^{-s} + p^{1-2s}$.
-(2) Differentiating $f(z) = 1 - \alpha_p e^{-z\log p}$ gives $f'(z) = \alpha_p(\log p)e^{-z\log p} = \log p$ when $\alpha_p e^{-z_0\log p} = 1$. Since $f$ has a simple zero at $z_0$, $\log|f(z)| = \log|z - z_0| + \log\log p + o(1)$, so $\partial_n (2\log|f|) = 2/\varepsilon + O(1)$ on $|z - z_0| = \varepsilon$, integrating to $+2$.
+(1) Direct $2\times 2$ determinant $\det\bigl(\begin{smallmatrix}1 & pX\\ -X & 1 - a_p X\end{smallmatrix}\bigr) = 1 - a_p X + p X^2$; substituting $X = p^{-1-z}$ yields $1 - a_p p^{-1-z} + p^{-1-2z}$, and evaluating at $z = 0$ gives $(p + 1 - a_p)/p$.
+(2) Differentiating $f(z) = 1 - \tilde\alpha_p e^{-z\log p}$ gives $f'(z_0) = \tilde\alpha_p (\log p) e^{-z_0\log p} = \log p > 0$, so $\log|f(z)| = \log|z - z_0| + \log\log p + o(1)$ and $\partial_n(2\log|f|) = 2/\varepsilon + O(1)$ on $|z - z_0| = \varepsilon$.
 \end{proof}
 
 % =============================================================================
-\section{Gear 2: Prime-Opening Invariance and Moving-Disk Harmonic Uniqueness}
+\section{Stage 2: Prime-Opening Invariance and Moving-Disk Harmonic Uniqueness}
 \label{sec:moving-disks}
 % =============================================================================
 
-Since omitting a good prime $p$ shifts \emph{both} $\tfrac{1}{2}\Phi_{A,S}(z)$ and $\log|L_A^S(1+z)|$ by the exact same term $\log|D_{A,p}(z)|$, their difference
+Since omitting a good prime $p$ shifts both $\tfrac{1}{2}\Phi_{A,S}(z)$ and $\log|L_A^S(1+z)|$ by the exact same local factor $\log|D_{A,p}(z)|$, their difference
 \[
   h(z) \;:=\; \tfrac{1}{2}\Phi_{A,S}(z) - \log|L_A^S(1 + z)|
+  \qquad \bigl(\text{equivalently } h_{\mathrm{OAI}} = \Phi_{A,S} - 2\log|L_A^S(1+z)| = 2h\bigr)
 \]
-is a \emph{single} harmonic function on the right half-plane $\operatorname{Re}(z) > \sigma$ that is \textbf{strictly independent of the finite prime set $S \supseteq S_0$}:
+is a \emph{single} real harmonic function on the right half-plane chart $O_s$ ($s \ge \tfrac{1}{2}$) that is \textbf{strictly independent of the finite prime set $S \supseteq S_0$}:
 
 \begin{theorem}[Finite Prime-Opening Invariance; \texttt{BSDPrimeOpeningSpine.lean}]\label{thm:invariance}
 If $\Phi_{A,S\cup\{p\}} = \Phi_{A,S} + \Delta_p$ and $E_{A,S\cup\{p\}} = E_{A,S} + \Delta_p$ for every $p \notin S$, then $h_S := \Phi_{A,S} - E_{A,S}$ satisfies $h_{S_0 \cup F} = h_{S_0}$ for every finite set of opened primes $F$.
 \end{theorem}
 
-\begin{proof}
-Opening one prime cancels $\Delta_p$ identically: $(\Phi_{A,S} + \Delta_p) - (E_{A,S} + \Delta_p) = \Phi_{A,S} - E_{A,S}$; induction on $|F|$ extends this to every finite extension $S_0 \cup F$.
-\end{proof}
+\paragraph{Why fixed-set decay fails—and OpenAI's quantitative moving-disk uniqueness.}
+As \cite[\S1.3, \texttt{ex:defect}]{oai-sac4} emphasizes, harmonicity on a right half-plane plus fixed-rate exponential decay for a \emph{fixed} $S$ does not force $h \equiv 0$. OpenAI instead pairs prime-opening invariance with a quantitative uniqueness theorem~\cite[Proposition~\texttt{unique:chart}]{oai-sac4}:
 
-\paragraph{Why fixed-set decay is NOT enough—and how moving disks solve it.}
-A crucial subtlety noted in \texttt{sac4.tex} (\S1.3, \texttt{ex:defect}) is that knowing $h(z)$ is harmonic on $\operatorname{Re}(z) > \sigma$, decays exponentially to the right for a \emph{fixed} $S$, and has known regular value at $z = 0$ still \emph{fails} to force $h \equiv 0$ (there exist nonzero harmonic functions satisfying fixed-rate exponential decay along the positive real axis).
+\begin{proposition}[Uniqueness on the Right; OpenAI {\cite[\texttt{unique:chart}]{oai-sac4}}]\label{prop:unique-chart}
+Let $h$ be a nonzero real harmonic function on $O_s$ ($s \ge \frac{1}{2}$) satisfying the polynomial integral growth bound $\int_{O_s \cap D(0,R)} |h|\,d^2z = O((1+R)^M)$. Then for every $0 < \beta < 1$ there exists $C > 0$ such that for all sufficiently large $T$, the area mean of $|h|$ on the moving disk $D(T, \beta T) = \{|z - T| < \beta T\}$ is bounded below by $e^{-CT}$.
+\end{proposition}
 
-OpenAI resolves this ambiguity by exploiting the fact that \textbf{$h(z)$ does not change when $S$ changes}, allowing a \emph{different} prime set $S = S(T)$ to be chosen on each moving disk $D_T = \{z \in \C : |z - T| < T/4\}$ as $T \to \infty$~\cite[\S1.3, \S\S7--9]{openai2026}:
+In OpenAI's proof of Proposition~\ref{prop:unique-chart}, one maps $\operatorname{Re}(t) > 0$ to the unit disk via Cayley coordinates $w = (t - T)/(t + T)$, applies the maximum principle to $\log|g|$ for the bounded normalized holomorphic derivative $g(t) = (\partial h)(\psi(t))/(C_0(1+t)^m)$ on the concentric annulus $\rho \le |w| < 1$ ($\rho = \eta/4$), and translates the resulting lower bound $M_T = \sup_{D(T,\eta T)} |g| \ge e^{-C'T}$ into an $e^{-CT}$ lower bound on the moving-disk area mean of $|h|$.
+
+Because $h$ is invariant under changing $S$, one may now choose a \emph{different} set $S = S(T)$ on each moving disk $D_T = D(T, T/4)$ ($\beta = \frac{1}{4}$) as $T \to \infty$~\cite[\S1.3, \S\S7--9]{oai-sac4}:
 \begin{enumerate}[nosep]
-  \item \textbf{Crushing the Euler tail to $O(e^{-cT^2})$:} On the disk $D_T$ (where $\operatorname{Re}(z) > \frac{3}{4}T$), choose $S(T)$ to omit all primes $p \le e^{100T}$. Every prime still left in $L_A^{S(T)}(1+z)$ satisfies $\log p > 100T$, hence
-  \[
-    |p^{-z}| \;=\; e^{-\operatorname{Re}(z)\log p} \;<\; e^{-75 T^2},
-  \]
-  crushing $\log|L_A^{S(T)}(1+z)| = O(e^{-cT^2})$ uniformly on $D_T$.
-  \item \textbf{Crushing the section potential $\Phi_{A,S(T)}$ via one sentinel prime $p_\dagger$:} Enlarge $S(T)$ by omitting \emph{one additional prime} $p_\dagger$ whose log-period lies in the window $150T \le \log p_\dagger \le 160T$. Quantitative section recovery (\texttt{sac4.tex}, Part~IV) then proves that for \emph{every} fixed exponent $a > 0$ and all sufficiently large integers $T$,
+  \item \textbf{Euler tail crushed to $O(e^{-cT^2})$:} Omit all primes $p \le e^{100T}$. Every remaining prime satisfies $\log p > 100T$, so on $D_T$ (where $\operatorname{Re}(z) > \frac{3}{4}T$) we have $|p^{-z}| < e^{-75T^2}$, forcing $\log|L_A^{S(T)}(1+z)| = O(e^{-cT^2})$.
+  \item \textbf{Section potential crushed below $e^{-aT}$ via one sentinel prime $p_\dagger$:} Enlarge $S(T)$ by one additional prime $p_\dagger$ with $150T \le \log p_\dagger \le 160T$. Quantitative section recovery (Part~IV of~\cite{oai-sac4}) proves that for \emph{every} fixed $a > 0$ and all sufficiently large $T$,
   \[
     \int_{|z - T| < T/4} \bigl|\Phi_{A, S(T)}(z)\bigr|\,d^2z \;\le\; e^{-aT}.
   \]
-  \item \textbf{Super-exponential decay vs.\ polynomial growth forces $h \equiv 0$:} Together, steps~(1) and~(2) show that the \emph{single, $S$-independent} harmonic function $h(z)$ has $L^1$-norm $\le e^{-aT}$ on $|z - T| < T/4$ for every fixed $a > 0$ as $T \to \infty$, while globally satisfying a polynomial growth bound $\int_{|z| \le R} |h|\,d^2z = O(R^M)$. By interior harmonic estimates (\texttt{unique:chart}), the \emph{only} harmonic function of polynomial growth decaying faster than $e^{-aT}$ for every $a > 0$ on moving disks of radius $T/4$ is $h \equiv 0$.
+  \item \textbf{Contradiction forces $h \equiv 0$:} Choosing $a > C$ contradicts Proposition~\ref{prop:unique-chart}'s lower bound $e^{-CT}$, forcing $h \equiv 0$ identically on the region of absolute convergence.
 \end{enumerate}
 
-Therefore $P_A(z) = \tfrac{1}{2}\Phi_{A,S_0}(z) - \log|D_{A,S_0}(z)| = \log|L_A(1+z)|$ holds identically on $\operatorname{Re}(z) > \frac{1}{2}$ and continues $L_A(1+z)$ harmonically into a disk around $z = 0$—bypassing modularity and any functional equation completely.
+\noindent\textbf{Exact scope of Stage~2:} This proves that the restored half-potential $P_A(z) = \tfrac{1}{2}\Phi_{A,S_0}(z) - \log|D_{A,S_0}(z)|$ agrees identically with $\log|L_A(1+z)|$ on the overlap with $\operatorname{Re}(z) > \frac{1}{2}$ (and extends as a local $L^1$ potential onto a chart $O$ reaching a disk around $z = 0$). It does \emph{not} make $P_A$ harmonic at $z = 0$ when $r > 0$, nor does it yet construct a holomorphic continuation of $L_A(1+z)$ or determine its sign—those come from Stages~3 and~5 below.
 
 % =============================================================================
-\section{Gear 3: How Rank $r$ and Regulator $R_A$ Emerge via Bloch's Semiabelian Extension}
+\section{Stage 3: Central Singularity, Rank $r$, and Regulator $R_A$ via Bloch's Extension}
 \label{sec:bloch}
 % =============================================================================
 
-Once $P_A(z)$ reaches $z = 0$, why does it have an exact logarithmic pole $r\log|z|$ (matching $\ord_{s=1} L_A(s) = r = \rk A(\Q)$) and how does the $r\times r$ N\'eron--Tate height regulator $R_A = \det(\langle P_j, Q_i\rangle_{\mathrm{NT}})$ enter the central value?
-
-In \texttt{sac4.tex} (\S1.4, ``A direct calculation''), OpenAI uses \textbf{Bloch's semiabelian extension}~\cite{bloch1980}:
+To read off the central order $r = \rk A(\Q)$ and insert the $r\times r$ N\'eron--Tate height regulator $R_A = \det(\langle P_j, Q_i\rangle_{\mathrm{NT}})$ without modularity, OpenAI constructs \textbf{Bloch's semiabelian extension}~\cite{bloch1980,oai-sac4}:
 \[
   1 \;\longrightarrow\; \Gm^r \;\longrightarrow\; G \;\longrightarrow\; A \;\longrightarrow\; 1.
 \]
-Choose bases $\{P_1, \dots, P_r\}$ and $\{Q_1, \dots, Q_r\}$ for the free parts of $A(\Q)$ and $A^\vee(\Q)$. Let $G$ be the extension classified by $m Q_1, \dots, m Q_r \in A^\vee(\Q) \cong \operatorname{Ext}^1(A, \Gm)$, where $m$ is a positive even integer chosen so that each $P_j$ lifts to a rational point of $G(\Q)$ having unit norm at every finite place in the Poincar\'e line bundle at $(P_j, m Q_i)$.
+Choose points $P_1, \dots, P_r$ and $Q_1, \dots, Q_r$ lifting bases of the free parts of $A(\Q)$ and $A^\vee(\Q)$. Let $G$ be classified by $m Q_1, \dots, m Q_r \in A^\vee(\Q) \cong \operatorname{Ext}^1(A, \Gm)$, where $m$ is a positive even integer chosen so that each $P_j$ admits a rational lift $\widetilde P_j \in G(\Q)$ bounded at every finite place (unit norm at every finite place in the Poincar\'e line at $(P_j, m Q_i)$).
 
-The split torus $\Gm^r$ now plays \textbf{two simultaneous roles—one geometric, one analytic}:
+\subsection{Analytic Role: Exact Central Decomposition $P_A(z) = r\log|z| + H(z)$}
 
-\begin{enumerate}[nosep]
-  \item \textbf{Geometric role (putting the regulator $R_A$ into the period matrix):}
-  In the marked period matrix of $G$, the torus $\Gm^r$ adds $r$ extra rows, while the real logarithms of the doubles of the lifted points $P_j$ supply $r$ extra columns. After row reduction, the marked period matrix of $G$ takes the exact block upper-triangular form
-  \[
-    P_G \;=\; \begin{pmatrix}
-      \Pi_A & * \\
-      0 & -2m\bigl(\langle P_j, Q_i\rangle_{\mathrm{NT}}\bigr)_{1 \le i,j \le r}
-    \end{pmatrix},
-  \]
-  where $\Pi_A$ is a real period matrix of $A$. Its determinant is therefore $\det(\Pi_A)\cdot (-2m)^r R_A$—directly inserting the N\'eron--Tate height regulator $R_A$ into the period volume, completely unaffected by the upper-right path-integration entries $*$.
-  \item \textbf{Analytic role (forcing $\ord_{z=0} L_A(1+z) = r$ via zeta-pole cancellation):}
-  On the analytic side, each split torus factor $\Gm$ contributes one Riemann zeta factor $\zeta^S(1+z)$, so the marked half-potential of $G$ at $S = S_0$ is
-  \[
-    \tfrac{1}{2}\Phi_{A, S_0}(z) + r\log\bigl|\zeta^{S_0}(1 + z)\bigr|.
-  \]
-  This sum extends to a harmonic function on a punctured disk around $z = 0$ whose Laplacian is a locally finite signed measure, so its only possible singularity at $z = 0$ is logarithmic; a finite planar-density limit rules out any logarithmic singularity at all. Since $\zeta^{S_0}(1+z)$ has a simple pole at $z = 0$ (contributing $-r\log|z|$), the first term $\tfrac{1}{2}\Phi_{A, S_0}(z)$ \emph{must} carry the exact compensating singularity $+r\log|z|$—forcing $\ord_{s=1} L_A(s) = r = \rk A(\Q)$!
-\end{enumerate}
-
-For a rank-$2$ elliptic curve $E/\Q$ ($g = 1, r = 2$, real period $\omega = \Omega_E$, height matrix $H = \bigl(\begin{smallmatrix}h_{PP}&h_{PQ}\\h_{PQ}&h_{QQ}\end{smallmatrix}\bigr)$, and integration-path coordinates $u_P, u_Q$), the normalized $3\times 3$ Bloch period--height matrix and unimodular path-shift shear (changing integration paths by integer multiples of the period $\omega$) satisfy:
-
-\begin{theorem}[Rank-$2$ Bloch $3\times 3$ Period--Height Determinant \& Shear Invariance; \texttt{BlochHeight.lean}]\label{thm:bloch}
-Let $P_G(\omega, u_P, u_Q, H) = \left(\begin{smallmatrix}\omega & u_P & u_Q\\ 0 & h_{PP} & h_{PQ}\\ 0 & h_{PQ} & h_{QQ}\end{smallmatrix}\right)$ and $S(k_1, k_2) = \left(\begin{smallmatrix}1 & k_1 & k_2\\ 0 & 1 & 0\\ 0 & 0 & 1\end{smallmatrix}\right)$. Over any commutative ring,
+On the analytic side, each split torus factor $\Gm$ contributes a Riemann zeta factor $\zeta^{S_0}(1+z)$ with leading behavior $b_{S_0} z^{-1}$ ($b_{S_0} = \prod_{p \in S_{0,f}}(1 - 1/p)$). At $S = S_0$, the marked half-potential of $G$ is
 \[
-  \det\!\bigl(P_G(\omega, u_P, u_Q, H)\cdot S(k_1, k_2)\bigr)
-  \;=\; \det P_G(\omega, u_P, u_Q, H)
-  \;=\; \omega\bigl(h_{PP} h_{QQ} - h_{PQ}^2\bigr) \;=\; \Omega_E R_E.
+  \tfrac{1}{2}\Phi_{A, S_0}(z) + r\log\bigl|\zeta^{S_0}(1 + z)\bigr|.
 \]
+By~\cite[Theorem~1.4]{oai-elliptic}, this sum has a harmonic representative on a punctured disk around $z = 0$; on the full disk its Laplacian is a locally finite signed measure, so the only possible singularity at $0$ is logarithmic, which a finite planar-density limit rules out~\cite[\S1.4]{oai-sac4}. Subtracting $r\log|\zeta^{S_0}(1+z)|$ (which contributes $-r\log|z| + r\log b_{S_0}$) and restoring the finite Euler factors $D_{A,S_0}(z)$ (units at $z = 0$) yields the exact central decomposition~\cite[\S3]{oai-bsd}:
+\[
+  P_A(z) \;=\; r\log|z| + H(z) \quad\text{in } L^1_{\mathrm{loc}} \text{ on a disk around } 0,
+  \qquad H \text{ harmonic},
+  \qquad \Delta P_A \;=\; 2\pi r\,\delta_0.
+\]
+Thus, for every $r > 0$, $P_A(z)$ is \emph{not} harmonic at $z = 0$: it carries a genuine logarithmic singularity of exact multiplicity $r = \rk A(\Q)$!
+
+\subsection{Geometric Role: Period--Height Matrix and Cancellation of $(-2m)^r$ and $\#\pi_0 A(\R)$}
+
+On the geometric side~\cite[\S\texttt{sec:height-period}, (eq:block)]{oai-sac4}, the marked period matrix $P_G$ has as its first $g$ columns an integral basis of real periods of $A$, and as its last $r$ columns the real logarithms of the doubled lifts $[2]\widetilde P_j \in G(\R)^0$. Replacing the last $r$ coordinates of $y \in \Lie G(\R)$ by the log norms on the Poincar\'e lines at $\exp(y)$ is a unimodular row shear: periods exponentiate to $0$ and have log norm $0$, while on $[2]\widetilde P_j$ the finite log norms vanish by boundedness, leaving $-2m\langle P_j, Q_i\rangle_{\mathrm{NT}}$. Hence
+\begin{gather*}
+  P_G \;=\; \begin{pmatrix}
+    \Pi_A & * \\
+    0 & -2m\bigl(\langle P_j, Q_i\rangle_{\mathrm{NT}}\bigr)_{1 \le i,j \le r}
+  \end{pmatrix}, \\
+  |\det \Pi_A| \;=\; \frac{\Omega(A)}{\#\pi_0 A(\R)},
+  \qquad |\det P_G| \;=\; \frac{\Omega(A)}{\#\pi_0 A(\R)}\,(2m)^r R_A.
+\end{gather*}
+\textbf{Where the factors $(2m)^r$ and $\#\pi_0 A(\R)$ cancel:} As~\cite[\S\texttt{sec:height-period}]{oai-sac4} proves explicitly, before local unit-lattice replacements the strict integral Selmer lattice multiplies $|\det P_G|$ by
+\[
+  \frac{\#\pi_0 A(\R)}{(2m)^r}\,\frac{\#\Sha(A/\Q)}{\#A(\Q)_{\mathrm{tors}}\,\#A^\vee(\Q)_{\mathrm{tors}}},
+\]
+canceling \emph{both} $\#\pi_0 A(\R)$ and $(2m)^r$ identically and yielding $\Omega(A) R_A \#\Sha(A/\Q) / (\#A(\Q)_{\mathrm{tors}}\,\#A^\vee(\Q)_{\mathrm{tors}})$. Replacing the finite local determinant lattices by the unit lattices then introduces the Tamagawa product $\prod_p c_p(A)$ together with the finite Euler factors (where $b_{S_0}^r$ cancels the regular value of $\zeta^{S_0}(1+z)^r$, and the remaining torus volume shifts equal $r$ times those of the norm-one circle of $\Q(i)$, which vanish~\cite[\S3]{oai-bsd}).
+
+After dividing out these Selmer-lattice factors, the elementary block-triangular algebra for a rank-$2$ elliptic curve $E/\Q$ ($g = 1, r = 2$, normalized height matrix $H = \bigl(\begin{smallmatrix}h_{PP}&h_{PQ}\\h_{PQ}&h_{QQ}\end{smallmatrix}\bigr)$) and unimodular path-shift shear satisfies:
+
+\begin{theorem}[Normalized Rank-$2$ Bloch $3\times 3$ Determinant \& Shear Invariance; \texttt{BlochHeight.lean}]\label{thm:bloch}
+Let $P_G^{\mathrm{norm}}(\omega, u_P, u_Q, H) = \left(\begin{smallmatrix}\omega & u_P & u_Q\\ 0 & h_{PP} & h_{PQ}\\ 0 & h_{PQ} & h_{QQ}\end{smallmatrix}\right)$ and $S(k_1, k_2) = \left(\begin{smallmatrix}1 & k_1 & k_2\\ 0 & 1 & 0\\ 0 & 0 & 1\end{smallmatrix}\right)$. Over any commutative ring,
+\[
+  \det\!\bigl(P_G^{\mathrm{norm}}(\omega, u_P, u_Q, H)\cdot S(k_1, k_2)\bigr)
+  \;=\; \det P_G^{\mathrm{norm}}(\omega, u_P, u_Q, H)
+  \;=\; \omega\bigl(h_{PP} h_{QQ} - h_{PQ}^2\bigr).
+\]
+Setting $\omega = \Omega_E$ and $H = (\langle P_j, Q_i\rangle_{\mathrm{NT}})$ (after the Selmer-lattice cancellation of $\#\pi_0 E(\R)/(2m)^2$) gives $\Omega_E R_E$, independent of the path-integration shifts $(u_P, u_Q) \mapsto (u_P + k_1\omega, u_Q + k_2\omega)$.
 \end{theorem}
 
-\begin{proof}
-Right multiplication shifts $(u_P, u_Q) \mapsto (u_P + k_1\omega, u_Q + k_2\omega)$ without touching the first column $(\omega, 0, 0)^T$ or lower-right $2\times 2$ block $H$; expanding along the first column yields $\omega(h_{PP} h_{QQ} - h_{PQ}^2)$ identically.
-\end{proof}
-
 % =============================================================================
-\section{Gear 4: Two-Sided Hodge--Lie Descent and Colmez Torsion Approximation ($\delta(A) = 0$)}
+\section{Stage 4: Two-Sided Hodge--Lie Descent and Absolute Volume Normalization ($\delta(A) = 0$)}
 \label{sec:descent}
 % =============================================================================
 
-After Gears~1--3, the regular value of $P_A(z) - r\log|z|$ at $z = 0$ agrees with $\log\mathcal{B}(A/\Q)$ up to a single real discrepancy $\delta(A)$ measuring the ratio between the synthetic cohomological Haar volume and the N\'eron--Tamagawa measure:
+After Stages~1--3, the harmonic remainder $H(z) = P_A(z) - r\log|z|$ satisfies
 \[
-  \bigl(P_A - r\log|z|\bigr)(0) \;=\; \log\mathcal{B}(A/\Q) + \delta(A),
+  H(0) \;=\; \log\mathcal{B}(A/\Q) + \delta(A),
   \qquad \delta(A) \;=\; \sum_v \lambda_v(A),
 \]
-where in a rational basis of $\Lie(A)$ with dual top-degree invariant differential $\eta \in \Omega^g(A)$, $\lambda_v(A) = -\log\|\eta\|_v$ compares the local Haar line on the arithmetic \textbf{Hodge--Lie quotient}
-\[
-  J_P(A) \;=\; D_P\bigl(H_1(A)\bigr) \big/ F_0 D_P\bigl(H_1(A)\bigr)
-\]
-against $g$ copies of the rank-$1$ section lattice $W$ via the local Lie coordinates $c_{A,v} : J_P(A)_v \xrightarrow{\sim} W_v \otimes_{\Q_v} (\Lie A)_{\Q_v}$~\cite[\S1.5, \S5, Part~V]{openai2026}.
-
-\subsection{Relative Volume Cancellation and Why One-Sided Descent Fails}
+where in a rational basis of $\Lie(A)$ with dual top differential $\eta \in \Omega^g(A)$, $\lambda_v(A) = -\log\|\eta\|_v$ compares the local Haar line on the arithmetic \textbf{Hodge--Lie quotient} $J_P(A) = D_P(H_1(A)) / \Fil^0 D_P(H_1(A))$ against $g$ copies of the rank-$1$ section lattice $W$ via local Lie coordinates $c_{A,v} : J_P(A)_v \xrightarrow{\sim} W_v \otimes_{\Q_v} (\Lie A)_{\Q_v}$~\cite[\S1.5, Part~V]{oai-sac4}.
 
 \begin{theorem}[Relative Cancellation, One-Sided Cokernel Defect, \& Two-Sided Vanishing]\label{thm:descent}
 \leavevmode
 \begin{enumerate}[nosep]
-  \item \textbf{Equal-Rank Relative Cancellation (\texttt{BSDPrimeOpeningSpine.lean}):} Because $\delta$ is additive and invariant under geometric isogeny, for any triple $(E, E_0, E_1)$ with $\delta(\bar E) + \delta(\bar E_0) = 2\delta(\bar E_1)$ (such as equal-rank product surfaces $E \times E_0$ vs.\ $E_1^2$), $\delta$ cancels identically in the central ratio:
+  \item \textbf{Equal-Rank Relative Cancellation ({\normalfont\texttt{BSDPrimeOpeningSpine.lean}}):} Whenever $\delta(\bar E) + \delta(\bar E_0) = 2\delta(\bar E_1)$ (e.g., $E \times E_0$ vs.\ $E_1^2$), $\delta$ cancels identically in the central ratio:
   \[
-    \log\frac{L^*(E,1)\,L^*(E_0,1)}{L^*(E_1,1)^2} \;=\; \log\frac{\mathcal{B}(E)\,\mathcal{B}(E_0)}{\mathcal{B}(E_1)^2}.
+    \log\frac{|L^*(E,1)\,L^*(E_0,1)|}{|L^*(E_1,1)|^2} \;=\; \log\frac{\mathcal{B}(E)\,\mathcal{B}(E_0)}{\mathcal{B}(E_1)^2}.
   \]
-  \item \textbf{Why the Artin--Whaples product formula alone is NOT enough:} For any global basis change $M \in \GL_g(\Q)$, the rational Artin--Whaples product formula $\prod_v |\det M|_v = 1$ (proved unconditionally via prime factorization in \texttt{BSDPrimeOpeningSpine.lean}) makes $\sum_v \lambda_v(A)$ independent of the choice of rational basis of $\Lie(A)$—but does \emph{not} force the sum to vanish, because rescaling a local measure at a single prime would shift the sum.
-  \item \textbf{Why a one-sided arithmetic map fails (\texttt{sac4.tex} \S5):} If one constructs only a monic arithmetic map $f : W^g \to J_P(A)$ realizing the inverses $c_{A,v}^{-1}$, the product formula with defect yields
-  \[
-    \delta(A) \;=\; \len(\coker f) \;\ge\; 0.
-  \]
-  Local invertibility at every place places \emph{no} upper bound on $\len(\coker f)$: even an endomorphism of $W$ can have arbitrary nonnegative real cokernel length.
-  \item \textbf{How two-sided descent forces $\delta(A) = 0$:} Constructing an arithmetic isomorphism in \emph{both} directions, $c_A : J_P(A) \xrightarrow{\;\sim\;} W \otimes_\Q \Lie(A)$, forces $\coker f = 0$ identically; the product formula applied to this single global isomorphism then yields $\delta(A) = \sum_v \lambda_v(A) = 0$.
+  \item \textbf{Artin--Whaples invariance alone is insufficient:} For $M \in \GL_g(\Q)$, $\prod_v |\det M|_v = 1$ (proved unconditionally in \texttt{BSDPrimeOpeningSpine.lean}) makes $\sum_v \lambda_v(A)$ independent of the rational basis of $\Lie(A)$, but does not force $\sum_v \lambda_v(A) = 0$ because rescaling a local norm at one place shifts the sum.
+  \item \textbf{One-sided arithmetic maps fail (\cite[\S5]{oai-sac4}):} A monic arithmetic map $f : W^g \to J_P(A)$ realizing $c_{A,v}^{-1}$ locally satisfies $\delta(A) = \len(\coker f) \ge 0$; local invertibility at every place imposes no upper bound on $\len(\coker f)$.
+  \item \textbf{Two-sided descent forces $\delta(A) = 0$:} Constructing a global arithmetic isomorphism $c_G : J_P(G) \xrightarrow{\sim} W \otimes_\Q \Lie(G)$ in \emph{both} directions forces $\coker f = 0$, so the product formula gives $\delta(A) = 0$ and $H(0) = \log\mathcal{B}(A/\Q)$.
 \end{enumerate}
 \end{theorem}
 
-\subsection{How Two-Sided Descent Is Actually Proved (Simultaneous $p^n$-Division Lifts)}
+\paragraph{How Part~V of~\cite{oai-sac4} proves two-sided descent (Colmez $p^n$-division lifts).}
+Following Colmez's construction of periods from torsion~\cite{colmez1993}, lift a loop at the identity in $G(\C)$ through $[p^n]$ so its endpoint is a $p^n$-division point:
+(i)~at $\infty$, integrating invariant differentials along the lifted path yields $p^{-n}$ times the Betti period;
+(ii)~at $p$, over $B_{\mathrm{dR}}^+ / t_p^2$, multiplying a bounded integral lift of that division point by $-p^n$ recovers the first period jet up to $p^n$ times a bounded error; and
+(iii)~interpolating on unramified division covers keeps both the canonical jet (whose denominators can grow with $n$) and the bounded lift on the \emph{same} arithmetic section column—giving both $c_G$ and $c_G^{-1}$, hence $\coker = 0$ and $H(0) = \log\mathcal{B}(A/K)$.
 
-How does Part~V of \texttt{sac4.tex} build $c_G : J_P(G) \xrightarrow{\;\sim\;} W \otimes_K \Lie(G)$ together with its arithmetic inverse? The non-obvious heart of the argument is a \textbf{simultaneous approximation at $\infty$ and at a prime $p$ using $p^n$-division points}, inspired by Colmez's construction of abelian periods from torsion lifts~\cite{colmez1993}:
+% =============================================================================
+\section{Stage 5: Analytic Reconstruction and Positivity of the Leading Coefficient}
+\label{sec:positivity}
+% =============================================================================
+
+Why do Stages~1--4 (all of \emph{Synthetic Arithmetic Cohomology IV}~\cite{oai-sac4}) \emph{not} finish Strong BSD on their own? Because logarithmic potentials $P_A(z) = \log|L_A(1+z)|$ work exclusively with \emph{absolute values}: Stages~1--4 determine the central order $r$ and the \emph{magnitude}
+\[
+  \left|\frac{L^{(r)}(A/K, 1)}{r!}\right| \;=\; \mathcal{B}(A/K),
+\]
+discarding the sign/phase. As OpenAI warns explicitly in~\cite[\S1, \texttt{example:zeta}]{oai-bsd}, positivity of every individual Euler factor at $s = 1$ does \emph{not} imply positivity of the leading coefficient: every Euler factor of $\zeta(s - \tfrac{1}{2})$ is positive at $s = 1$, yet an intervening pole at $s = \tfrac{3}{2}$ forces $\zeta(\tfrac{1}{2}) < 0$!
+
+OpenAI's separate concluding manuscript~\cite{oai-bsd} supplies the independent fifth stage that bridges the gap from absolute log-modulus to a genuine holomorphic function with exact \emph{positive} leading coefficient, in three steps:
+
 \begin{enumerate}[nosep]
-  \item Start with a loop based at the identity in $G(\C)$ and lift it through multiplication by $p^n$; its endpoint is a \textbf{$p^n$-division point} of $G$.
-  \item \textbf{At the archimedean place $\infty$:} Integrating invariant differentials along the lifted path yields exactly $p^{-n}$ times the Betti period of the original loop.
-  \item \textbf{At the $p$-adic place $p$:} Over the Fontaine period ring $B_{\mathrm{dR}}^+ / t_p^2$ ($t_p$ the cyclotomic period), multiplying a bounded integral lift of that same division-point endpoint by $-p^n$ recovers the first period jet up to $p^n$ times a bounded error—matching the $p$-adic Kummer-lift logarithm of small local points.
-  \item \textbf{The technical bottleneck solved in Part~V:} The canonical jet of a $p^n$-division-point coordinate can have denominators growing with $n$. By interpolating on unramified division covers, OpenAI keeps \emph{both} the canonical jet and the bounded lift on the \emph{same} arithmetic section column—yielding both $c_G$ and its arithmetic inverse $c_G^{-1}$ on sections, hence $\coker = 0$ and $\delta(A) = 0$.
+  \item \textbf{Smooth Frobenius-trace cancellation ($O(X^{1/2+\varepsilon})$ / normalized $O(X^\varepsilon)$):}
+  At a good place $v$ of $K$, the Euler logarithm $-\log L_v(A/K, s)$ begins with the first-power term $a_v q_v^{-s}$ ($a_v = \tr(F_v \mid H^1)$), while all higher powers ($k \ge 2$) already converge absolutely for $\operatorname{Re}(s) > 1$. Using the spectral theory of~\cite{oai-sac1,oai-artin}, OpenAI proves that for every smooth compactly supported test function $\psi$ on $\R$ and every $\varepsilon > 0$~\cite[\S1]{oai-bsd}:
+  \[
+    \sum_{v \text{ good}} \frac{\log q_v}{q_v}\, a_v\, \psi\!\bigl(\log(q_v / X)\bigr)
+    \;\ll_{A, K, \psi, \varepsilon}\; X^\varepsilon
+    \qquad (X \ge 2)
+  \]
+  (equivalently, smooth sums of normalized traces $a_v / \sqrt{q_v}$ over $q_v \asymp X$ satisfy $O(X^{1/2+\varepsilon})$, beating the naive Weil bound $O(\sqrt{X})$ by a full square-root saving).
+  \item \textbf{Holomorphic Euler logarithm on $\operatorname{Re}(s) > 1$ and strict positivity on $(1,\infty)$:}
+  Writing $s = 1 + z$, on the dyadic scale $q_v \asymp X$ the first-power weight in $-L'/L(1+z)$ factors as $q_v^{-z} = X^{-z} e^{-z\log(q_v/X)}$. Absorbing $e^{-z\log(q_v/X)}$ into $\psi$ gives a dyadic bound $O_{z,\varepsilon}(X^{-\operatorname{Re}(z) + \varepsilon})$, which sums absolutely whenever $\operatorname{Re}(z) > 0$. Thus the \emph{Euler logarithm} extends holomorphically to the entire half-plane $\operatorname{Re}(s) > 1$ (and likewise for Artin twists). By Schwarz reflection, this Euler logarithm is real on the real ray $(1, \infty)$, so its exponential $L(A/K, s)$ has no zeros or poles on $(1, \infty)$ and satisfies $L(A/K, s) > 0$ for all real $s > 1$.
+  \item \textbf{Gluing across $z = 0$ via the open mapping theorem~\cite[\S3]{oai-bsd}:}
+  On the small central disk where Stage~3--4 gives $P_B(z) = r\log|z| + H(z)$ with $H$ harmonic and $H(0) = \log\mathcal{B}(A/K)$, let $h(z)$ be the holomorphic function with $\operatorname{Re} h = H$ and $h(0) = H(0) \in \R$ (so $\operatorname{Im} h(0) = 0$). Shrink the disk to lie inside $O$, where $O \cap \{\operatorname{Re}(z) > 0\}$ is connected and contains the positive ray $(0, \varepsilon)$. On this right half-disk, both $L(A/K, 1+z)$ and $z^r e^{h(z)}$ are holomorphic and have identical log-modulus $P_B(z)$, so their holomorphic quotient
+  \[
+    \frac{L(A/K, 1+z)}{z^r e^{h(z)}}
+  \]
+  has constant modulus $1$ everywhere, hence is a constant of modulus $1$ by the open mapping theorem. Letting $z \downarrow 0$ along $(0, \varepsilon)$, we have $L(A/K, 1+z) > 0$, $z^r > 0$, and $\operatorname{Im} h(z) \to 0$, forcing that constant to be $+1$. Therefore $e^{h(z)}$ continues $L(A/K, 1+z)/z^r$ holomorphically and without zeros across $z = 0$ with exact signed central value
+  \[
+    \frac{L^{(r)}(A/K, 1)}{r!} \;=\; e^{h(0)} \;=\; +\mathcal{B}(A/K) \;>\; 0.
+  \]
 \end{enumerate}
 
 % =============================================================================
@@ -335,25 +375,25 @@ How does Part~V of \texttt{sac4.tex} build $c_G : J_P(G) \xrightarrow{\;\sim\;} 
 \label{sec:checks}
 % =============================================================================
 
-To ground the preceding architecture in explicit arithmetic data, we carried out companion numerical verifications on the prototype rank-$2$ curve $E = \texttt{389.a1}$ ($y^2 + y = x^3 + x^2 - 2x$, $P = (0,0)$, $Q = (-1,1)$, $\Omega_E = 4.98042512\dots$, $R_E = 0.152460178\dots$, $L''(E,1)/2! = \Omega_E R_E = 0.759316500\dots$, $|\Sha| = c = 1$), the $\Q(\sqrt{2})$ surface chart from \texttt{sac4.tex}~\S4, and the one-box Toeplitz isogeny-recovery mechanism of \texttt{sac4.tex}~Part~VII (including rank-$4$ \texttt{234446.a1}).
+To ground the preceding five-stage architecture in concrete arithmetic data, we include illustrative numerical checks on rank-$2$ \texttt{389.a1} ($y^2 + y = x^3 + x^2 - 2x$, $P=(0,0)$, $Q=(-1,1)$, $\Omega_E = 4.98042512\dots$, $R_E = 0.152460178\dots$, $L''(E,1)/2! = \Omega_E R_E = 0.759316500\dots$, $\#\Sha = c = 1$), the $\Q(\sqrt{2})$ surface chart from~\cite[\S4]{oai-sac4}, and the one-box Toeplitz isogeny-recovery benchmark from~\cite[Part~VII]{oai-sac4} (including rank-$4$ \texttt{234446.a1}).
 
-\subsection{Explicit Checks on Rank-$2$ \texttt{389.a1} and \texttt{sac4.tex}~\S4's $\Q(\sqrt{2})$ Chart}
+\subsection{Explicit Checks on Rank-$2$ \texttt{389.a1} and the $\Q(\sqrt{2})$ Surface Chart}
 
 \begin{itemize}[nosep]
-  \item \textbf{Local Prime-Opening, Tail Decay, \& Curvature Mass (Gear~1--2):} Across the first nine good primes $p \in \{2,3,5,7,11,13,17,19,23\}$, $\det(I - p^{-(1+z)}F_p)$ matches $1 - a_p p^{-(1+z)} + p^{1-2(1+z)}$ to $< 10^{-14}$ with $0.0$ prime-opening drift; at $z = 2 + 0.5i$, opening primes $p \le X$ from $X = 5$ to $X = 251$ collapses the omitted-prime Euler tail by $7{,}220\times$ ($1.94\times 10^{-2} \to 2.69\times 10^{-6}$); and at $p = 5$ ($a_5 = -3$, $\alpha_5 = \frac{-3 + i\sqrt{11}}{2}$), $z_0 = \frac{\log\alpha_5}{\log 5}$ satisfies $f'(z_0) = \log 5$ ($< 10^{-12}$) with contour curvature mass $+2.0$ (residual $1.11\times 10^{-15}$).
-  \item \textbf{Bloch $3\times 3$ Determinant \& Stange $2$D Weierstrass $\sigma$-Net (Gear~3):} On \texttt{389.a1}, Theorem~\ref{thm:bloch} gives $\det P_G = \Omega_E R_E = 0.75931650028842\dots$ strictly invariant under lattice-period shifts. Independently, constructing $\sigma(z)$ from the short model $Y^2 = 4X^3 - \frac{28}{3}X + \frac{107}{27}$ with half-periods $\omega_1/2 = 1.2451062804\dots$, $\omega_2/(2i) = 0.9858688508\dots$ ($\omega_2 \in i\R_{>0}$), and real positive nome $q = \exp(i\pi\omega_2/\omega_1) = \exp(-\pi|\omega_2|/\omega_1) \approx 0.08312$ reproduces $\wp(z_P) = \frac{1}{3}$, $\wp(z_Q) = -\frac{2}{3}$ ($< 10^{-12}$), snaps $\psi_k = \sigma(k z_P)/\sigma(z_P)^{k^2}$ ($k=1\dots 10$) to exact integers $(1, -1, -3, -11, 38, -249, -2357, -8767, 496035, 3769372)$ ($< 10^{-11}$), and snaps Stange's $2$D elliptic net $W(m,n) = \sigma(mz_P+nz_Q)/(\sigma(z_P)^{m^2-mn}\sigma(z_Q)^{n^2-mn}\sigma(z_P+z_Q)^{mn})$ to exact integers on all $36/36$ lattice points $(m,n)\in\{-2,\dots,3\}^2$ ($< 10^{-10}$, shattering to $> 0.10$ by $k=8$ under a $10^{-4}$ torus detuning). Twisting by Heegner discriminants $D \in \{-7,-11,-19,-20\}$ ($\leg{D}{389} = +1$) flips $\varepsilon = +1 \to -1$, whereas inert $D = -8$ ($389 \equiv 5\pmod 8$) preserves $\varepsilon = +1$.
-  \item \textbf{Transcendental Surface Chart over $\Q(\sqrt{2})$ (\texttt{sac4.tex}~\S4):} Intersecting $y^2 = x(x-1)(x-b)$ ($b = \sqrt{2}-1$) with $y = b^2$ yields $f_b(x) = x(x-1)(x-b) - b^4$, whose discriminant is strictly positive at $\sigma_1(\sqrt{2}) = +\sqrt{2}$ ($3$ real roots) and strictly negative at $\sigma_2(\sqrt{2}) = -\sqrt{2}$ ($1$ real root $+$ $2$ complex conjugate roots).
+  \item \textbf{Local Prime-Opening, Tail Decay, \& Curvature Mass (Stages~1--2):} Across the first nine good primes $p \in \{2,3,5,7,11,13,17,19,23\}$, $\det(I - p^{-(1+z)}F_p)$ matches $1 - a_p p^{-1-z} + p^{-1-2z}$ to $< 10^{-14}$ with $D_{E,p}(0) = (p+1-a_p)/p$ and $0.0$ prime-opening drift; at $z = 2 + 0.5i$, opening primes $p \le X$ from $X = 5$ to $X = 251$ collapses the omitted-prime Euler tail by $7{,}220\times$ ($1.94\times 10^{-2} \to 2.69\times 10^{-6}$); and at $p = 5$ ($a_5 = -3$, $\tilde\alpha_5 = \frac{-3 + i\sqrt{11}}{10}$), $z_0 = \frac{\log\tilde\alpha_5}{\log 5}$ ($\operatorname{Re}(z_0) = -\frac{1}{2}$) satisfies $f'(z_0) = \log 5$ ($< 10^{-12}$) with contour curvature mass $+2.0$ (residual $1.11\times 10^{-15}$).
+  \item \textbf{Normalized Bloch Determinant \& Stange $2$D Weierstrass $\sigma$-Net (Stage~3):} On \texttt{389.a1}, Theorem~\ref{thm:bloch} gives $\det P_G^{\mathrm{norm}} = \Omega_E R_E = 0.75931650028842\dots$ strictly invariant under lattice-period shifts. Independently, constructing $\sigma(z)$ from the short model $Y^2 = 4X^3 - \frac{28}{3}X + \frac{107}{27}$ with half-periods $\omega_1/2 = 1.2451062804\dots$, $\omega_2/(2i) = 0.9858688508\dots$ ($\omega_2 \in i\R_{>0}$), and real positive nome $q = \exp(i\pi\omega_2/\omega_1) = \exp(-\pi|\omega_2|/\omega_1) \approx 0.08312$ reproduces $\wp(z_P) = \frac{1}{3}$, $\wp(z_Q) = -\frac{2}{3}$ ($< 10^{-12}$), snaps $\psi_k = \sigma(k z_P)/\sigma(z_P)^{k^2}$ ($k=1\dots 10$) to exact integers $(1, -1, -3, -11, 38, -249, -2357, -8767, 496035, 3769372)$ ($< 10^{-11}$), and snaps Stange's $2$D elliptic net~\cite{stange2011} to exact integers on all $36/36$ lattice points $(m,n)\in\{-2,\dots,3\}^2$ ($< 10^{-10}$, shattering to $> 0.10$ by $k=8$ under a $10^{-4}$ detuning). Twisting by Heegner discriminants $D \in \{-7,-11,-19,-20\}$ ($\leg{D}{389} = +1$) flips $\varepsilon = +1 \to -1$, whereas inert $D = -8$ ($389 \equiv 5\pmod 8$) preserves $\varepsilon = +1$.
+  \item \textbf{Surface Chart over $\Q(\sqrt{2})$ (\cite[\S4]{oai-sac4}):} Intersecting $y^2 = x(x-1)(x-b)$ ($b = \sqrt{2}-1$) with $y = b^2$ yields $f_b(x) = x(x-1)(x-b) - b^4$, whose discriminant is strictly positive at $\sigma_1(\sqrt{2}) = +\sqrt{2}$ ($3$ real roots) and strictly negative at $\sigma_2(\sqrt{2}) = -\sqrt{2}$ ($1$ real root $+$ $2$ complex conjugate roots).
 \end{itemize}
 
-\subsection{Companion Test of \texttt{sac4.tex}~Part~VII: One-Box Toeplitz Isogeny Recovery}
+\subsection{Companion Test of Part~VII of~\cite{oai-sac4}: One-Box Toeplitz Isogeny Recovery}
 
-Part~VII of \texttt{sac4.tex} (``Recovering the rational isogeny class from one box'') recovers $\rk\Hom_\Q(A,B)$ from a single random height window even under adversarial corruption of a positive fraction of poles, by placing samples onto the diagonals of a Toeplitz matrix and trimming the top singular values. To benchmark this mechanism concretely, given a prime-indexed difference stream $\{d_p\}_{p \in \mathcal{P}}$ ($N_p = |\mathcal{P}|$), we form $2m_t - 1 = 11$ samples ($m_t = 6$) at heights $y_k = 1370.0 + 0.43k$ ($k \in \{-5,\dots,5\}$) corrupted by $r = 2$ rank-$1$ poles of amplitude $A_1 = A_2 = 1000$ at $\omega_1 = 1.7320508$, $\omega_2 = 2.7182818$:
+Part~VII of~\cite{oai-sac4} recovers $\rk\Hom_\Q(A,B)$ from a single random height window even under adversarial pole corruption by placing samples onto Toeplitz diagonals and trimming top singular values. To illustrate this mechanism numerically, given a prime-indexed difference stream $\{d_p\}_{p\in\mathcal{P}}$ ($N_p = |\mathcal{P}|$), we form $2m_t - 1 = 11$ samples ($m_t = 6$) at $y_k = 1370.0 + 0.43k$ ($k \in \{-5,\dots,5\}$) corrupted by $r = 2$ rank-$1$ poles of amplitude $A_1 = A_2 = 1000$ at $\omega_1 = 1.7320508$, $\omega_2 = 2.7182818$:
 \[
   v(y_k) = \frac{1}{\sqrt{N_p}}\sum_{p\in\mathcal{P}} d_p e^{-iy_k\log p} + \sum_{j=1}^r A_j e^{-iy_k\omega_j}, \qquad
   T_{ab} = v(y_{a-b}), \qquad
   E_{\mathrm{trim}}(T) = \bigl\|T(I - V_r V_r^\dagger)\bigr\|_F^2.
 \]
-Because $E_{\mathrm{trim}}$ is a \emph{squared} Frobenius energy, an exact match ($d_p \equiv 0$, linear double-precision roundoff $\sim 10^{-10}$ on $10^3$ poles) gives $E_{\mathrm{trim}}^{\mathrm{match}} \sim 10^{-20}$ vs.\ $E_{\mathrm{trim}}^{\mathrm{ctrl}} = O(1)$--$O(10^2)$, yielding squared energy ratios $10^{19}\times$--$10^{21}\times$ (linear amplitude ratios $\sim 10^{9.5}\times$--$10^{10.5}\times$, well inside IEEE-$754$ double precision):
+Because $E_{\mathrm{trim}}$ is a \emph{squared} Frobenius energy, an exact match ($d_p \equiv 0$, linear double-precision roundoff $\sim 10^{-10}$ on $10^3$ poles) yields $E_{\mathrm{trim}}^{\mathrm{match}} \sim 10^{-20}$ vs.\ $E_{\mathrm{trim}}^{\mathrm{ctrl}} = O(1)$--$O(10^2)$, producing squared ratios $10^{19}\times$--$10^{21}\times$ (linear amplitude ratios $\sim 10^{9.5}\times$--$10^{10.5}\times$, within IEEE-$754$ double precision):
 
 \begin{table}[H]
 \centering\footnotesize
@@ -369,7 +409,7 @@ CM vs.\ Non-CM Twists & $(1+\chi_8(p)-(1+\chi_{-8}(p)))a_p/\sqrt{p}$: CM \texttt
 Rank-$4$ \texttt{234446.a1} & Self ($d_p=0$) vs.\ $(a_p(\texttt{234446.a1}) - a_p(\texttt{389.a1}))/\sqrt{p}$ ($58$ good primes $5 \le p < 300$) & $2.54 \times 10^{19}\times$ \\
 \bottomrule
 \end{tabularx}
-\caption{Companion squared-Frobenius Toeplitz separation ratios $E_{\mathrm{trim}}^{\mathrm{ctrl}}/E_{\mathrm{trim}}^{\mathrm{match}}$ under $1000\times$ rank-$2$ adversarial pole corruption (sweeping $r = 1 \dots 6$ on \texttt{234446.a1} vs.\ \texttt{389.a1} gives $>5\times 10^5\times$ through $r=5$ before collapsing at $r = m_t = 6$).}
+\caption{Illustrative squared-Frobenius Toeplitz separation ratios $E_{\mathrm{trim}}^{\mathrm{ctrl}}/E_{\mathrm{trim}}^{\mathrm{match}}$ under $1000\times$ rank-$2$ adversarial pole corruption (sweeping $r = 1 \dots 6$ on \texttt{234446.a1} vs.\ \texttt{389.a1} gives $>5\times 10^5\times$ through $r=5$ before collapsing at $r = m_t = 6$).}
 \label{tab:toeplitz}
 \end{table}
 
@@ -381,10 +421,10 @@ Rank-$4$ \texttt{234446.a1} & Self ($d_p=0$) vs.\ $(a_p(\texttt{234446.a1}) - a_
 \setlength{\tabcolsep}{5pt}
 \begin{tabularx}{\textwidth}{l c X l}
 \toprule
-\textbf{Lean~4.35 Module} & \textbf{Thms} & \textbf{Verified Content (Zero External Libraries, \texttt{0 sorry})} & \textbf{Axiom Profile} \\
+\textbf{Lean~4.35 Module} & \textbf{Thms} & \textbf{Verified Finite Algebraic Content (Zero External Libraries, \texttt{0 sorry})} & \textbf{Axiom Profile} \\
 \midrule
-\texttt{BlochHeight.lean} & $5$ & Exact $3\times 3$ Bloch determinant $\det P_G = \omega(h_{PP}h_{QQ}-h_{PQ}^2)$, unimodular path-shift shear invariance, quarter-turn Weyl swap, and local Frobenius Euler determinant $\det(I - X F_p) = 1 - a_p X + p X^2$ & Standard / \texttt{propext} \\
-\texttt{BSDPrimeOpeningSpine.lean} & $9$ & Unconditional prime factorization \& rational Artin--Whaples product formula over $\Q$ (\texttt{artin\_whaples\_product\_formula\_Q}), plus the discrete \texttt{Int}-valued finite prime-opening induction, relative volume cancellation, and two-brick logical spine & Standard \\
+\texttt{BlochHeight.lean} & $5$ & Exact $3\times 3$ normalized Bloch determinant $\det P_G^{\mathrm{norm}} = \omega(h_{PP}h_{QQ}-h_{PQ}^2)$, unimodular path-shift shear invariance, quarter-turn Weyl swap, and $2\times 2$ Frobenius polynomial $\det(I - X F_p) = 1 - a_p X + p X^2$ & Standard / \texttt{propext} \\
+\texttt{BSDPrimeOpeningSpine.lean} & $9$ & Unconditional prime factorization \& cleared rational Artin--Whaples product formula over $\Q$ (\texttt{artin\_whaples\_product\_formula\_Q}), plus the discrete \texttt{Int}-valued finite prime-opening induction, relative volume cancellation, and two-brick logical composition spine & Standard \\
 \midrule
 \textbf{Total Companion Core} & \textbf{14} & \textbf{Zero \texttt{sorry}, zero warnings, builds in $<1$\,s via \texttt{lake build}} & \textbf{100\% kernel-checked} \\
 \bottomrule
@@ -396,14 +436,21 @@ Rank-$4$ \texttt{234446.a1} & Self ($d_p=0$) vs.\ $(a_p(\texttt{234446.a1}) - a_
 \begin{auditbox}[Honest Separation of Scope]
 \small
 \begin{enumerate}[nosep]
-  \item \textbf{What This Paper Does:} Provides a human-readable exposition of the four core mechanisms of OpenAI's modularity-free Strong BSD proof (vertex-time nuclear determinant $\Phi_{A,S}$ and Deninger $\log p$ loop; moving-disk harmonic uniqueness; Bloch's semiabelian extension $1 \to \Gm^r \to G \to A \to 1$; and two-sided Hodge--Lie descent via Colmez $p^n$-division lifts), backed by concrete companion checks on \texttt{389.a1}, $\Q(\sqrt{2})$, and \texttt{234446.a1}, and $14$ zero-dependency Lean~4.35 theorems verifying the finite algebraic gears, rational Artin--Whaples product formula, and discrete logical spine.
-  \item \textbf{What Lives Inside OpenAI's Full Proof~\cite{openai2026}:} Constructing the synthetic cohomology space $\mathfrak Z_I$ and nuclear determinant $\Phi_{A,S}$, proving the quantitative section-recovery bound $\int_{D_T}|\Phi_{A,S(T)}|\le e^{-aT}$ with sentinel prime $p_\dagger$, verifying the planar-density bound on $\tfrac{1}{2}\Phi_{A,S}+r\log|\zeta^S|$, and carrying out the division-cover interpolation for two-sided descent $J_P(G)\xrightarrow{\sim}W\otimes_K\Lie(G)$—all of which live in OpenAI's complete ${\sim}155{,}000$-line formalization.
+  \item \textbf{What This Guide Does:} Translates the five-stage architecture of OpenAI's modularity-free Strong BSD proof across~\cite{oai-sac4} and~\cite{oai-bsd} into readable arithmetic geometry (vertex-time nuclear determinants and shifted Frobenius loops; moving-disk uniqueness; Bloch's extension with Selmer-lattice cancellation of $(2m)^r / \#\pi_0 A(\R)$ and central singularity $P_A = r\log|z| + H$; two-sided Hodge--Lie descent; and smooth-trace analytic reconstruction and positivity), paired with illustrative numerical checks and a $14$-theorem zero-dependency Lean~4.35 formal skeleton.
+  \item \textbf{What Lives Inside OpenAI's Manuscripts~\cite{oai-sac1,oai-sac2,oai-sac3,oai-elliptic,oai-sac4,oai-bsd,oai-sha,oai-artin}:} Certifying a logical composition $(A \Rightarrow B) \land (B \Rightarrow C) \Rightarrow (A \Rightarrow C)$ in Lean does not establish $A$. All five infinite-dimensional and analytic pillars—constructing $\mathfrak Z_I$ and $\Phi_{A,S}$, proving Proposition~\ref{prop:unique-chart} and the sentinel-prime bound $\int_{D_T}|\Phi_{A,S(T)}|\le e^{-aT}$, proving harmonicity and planar-density regularity of the marked extension, carrying out division-cover interpolation for two-sided descent $J_P(G) \xrightarrow{\sim} W\otimes_K\Lie(G)$, and proving the smooth Frobenius-trace estimate $O(X^{1/2+\varepsilon})$—remain external dependencies inside OpenAI's published preprints. This guide does not independently certify the correctness of OpenAI's full proof.
 \end{enumerate}
 \end{auditbox}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{12}
 \small
-\bibitem{openai2026} OpenAI Math Team, \emph{Extended Riemann Hypothesis and Strong Birch--Swinnerton-Dyer Conjecture via Synthetic Arithmetic Cohomology}, \url{https://github.com/openai/math} (Dec.\ 2026).
+\bibitem{oai-sac1} OpenAI, \emph{Synthetic arithmetic cohomology I. Construction and Riemann--Roch}, OpenAI Math Release preprint, Dec.~25, 2026, \url{https://github.com/openai/math}.
+\bibitem{oai-sac2} OpenAI, \emph{Synthetic arithmetic cohomology II. Comparison to Galois cohomology}, OpenAI Math Release preprint, Dec.~25, 2026.
+\bibitem{oai-sac3} OpenAI, \emph{Synthetic arithmetic cohomology III. Periods, heights and regulators}, OpenAI Math Release preprint, Dec.~25, 2026.
+\bibitem{oai-elliptic} OpenAI, \emph{The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over $\Q$}, OpenAI Math Release preprint, Dec.~25, 2026.
+\bibitem{oai-sac4} OpenAI, \emph{Synthetic arithmetic cohomology IV. $L$-functions of abelian varieties}, OpenAI Math Release preprint (\texttt{build/main.tex}), Dec.~25, 2026.
+\bibitem{oai-bsd} OpenAI, \emph{The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields}, OpenAI Math Release preprint (\texttt{build/main.tex}), Dec.~25, 2026.
+\bibitem{oai-sha} OpenAI, \emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}, OpenAI Math Release preprint, Dec.~19, 2026.
+\bibitem{oai-artin} OpenAI, \emph{Artin holomorphy and positive interpolation}, OpenAI Math Release preprint, Dec.~25, 2026.
 \bibitem{bloch1980} S.~Bloch, \emph{A note on height pairings, Tamagawa numbers, and the Birch and Swinnerton-Dyer conjecture}, Invent.\ Math.\ \textbf{58} (1980), 65--76.
 \bibitem{colmez1993} P.~Colmez, \emph{P\'eriodes des vari\'et\'es ab\'eliennes \`a multiplication complexe}, Ann.\ of Math.\ \textbf{138} (1993), 625--683.
 \bibitem{deninger1998} C.~Deninger, \emph{Some analogies between number theory and dynamical systems on foliated spaces}, Doc.\ Math.\ Extra Vol.\ ICM~I (1998), 163--186.
