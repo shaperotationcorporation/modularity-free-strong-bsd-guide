@@ -22,7 +22,7 @@ This repository provides a **self-contained human-readable mathematical guide** 
 
 1. **Construction — Vertex-Time Complexes, Nuclear Determinants & Shifted Frobenius Loops (§2)**
    Separates ordinary geometric Frobenius $F_p$ on $H^1$ (eigenvalues of modulus $p^{1/2}$, $\det(I - X F_p) = 1 - a_p X + p X^2$) from normalized homology Frobenius $\widetilde{F}_p = p^{-1} F_p$ on $H_1$ (modulus $p^{-1/2}$). At $s = 1 + z$, Deninger's closed time loop of length $\log p$ yields the exact shifted local Euler factor
-   $$D_{E,p}(z) = \det(I - p^{-z}\widetilde{F}_p) = \det(I - p^{-(1+z)} F_p) = 1 - a_p p^{-1-z} + p^{-1-2z}, \qquad D_{E,p}(0) = \frac{p + 1 - a_p}{p} = \frac{\#E(\mathbb{F}_p)}{p} > 0.$$
+   $$D_{E,p}(z) = \det(I - p^{-z}\widetilde{F}_p) = \det(I - p^{-(1+z)} F_p) = 1 - a_p p^{-1-z} + p^{-1-2z}, \qquad D_{E,p}(0) = \frac{p + 1 - a_p}{p} = \frac{|E(\mathbb{F}_p)|}{p} > 0.$$
 
 2. **Identification — Prime-Opening Invariance & Moving-Disk Harmonic Uniqueness (§3)**
    States OpenAI's quantitative uniqueness proposition (`unique:chart`): any nonzero real harmonic function $h$ of polynomial integral growth has moving-disk area mean bounded below by $e^{-CT}$ on $|z - T| < \beta T$. Choosing $S(T)$ to omit all primes $p \le e^{100T}$ plus one sentinel prime $p_\dagger \in [e^{150T}, e^{160T}]$ forces an $e^{-aT}$ upper bound for every $a > 0$, forcing $h \equiv 0$ and identifying $P_A(z) = \log|L_A(1+z)|$ on the convergence overlap.
@@ -30,7 +30,7 @@ This repository provides a **self-contained human-readable mathematical guide** 
 3. **Rank & Regulator — Bloch's Semiabelian Extension $1 \to \mathbf{G}_m^r \to G \to A \to 1$ (§4)**
    Shows explicitly that $P_A(z)$ is **not** harmonic at $z = 0$ when $r > 0$, but carries the exact logarithmic decomposition
    $$P_A(z) = r\log|z| + H(z), \qquad H \text{ harmonic near } 0, \qquad \Delta P_A = 2\pi r\,\delta_0,$$
-   while geometrically placing $-2m(\langle P_j, Q_i\rangle_{\mathrm{NT}})$ in the lower-right block of $P_G$, where the strict integral Selmer lattice factor $\#\pi_0 A(\mathbb{R})/(2m)^r$ cancels both $\#\pi_0 A(\mathbb{R})$ and $(2m)^r$ identically.
+   while geometrically placing $-2m(\langle P_j, Q_i\rangle_{\mathrm{NT}})$ in the lower-right block of $P_G$, where the strict integral Selmer lattice factor $|\pi_0 A(\mathbb{R})|/(2m)^r$ cancels both $|\pi_0 A(\mathbb{R})|$ and $(2m)^r$ identically.
 
 4. **Absolute Normalization — Two-Sided Hodge–Lie Descent ($\delta(A) = 0$) (§5)**
    Explains why Artin–Whaples basis invariance and one-sided arithmetic maps leave a nonnegative cokernel defect $\delta(A) = \mathrm{len}(\mathrm{coker}\, f) \ge 0$, and how simultaneous $p^n$-division-point approximation at $\infty$ and $p$ (Colmez lifts over $B_{\mathrm{dR}}^+/t_p^2$ interpolated onto one arithmetic column) constructs a two-sided isomorphism $J_P(G) \xrightarrow{\sim} W \otimes_K \mathrm{Lie}(G)$, killing $\delta(A) = 0$ and fixing $H(0) = \log\mathcal{B}(A/K)$.
